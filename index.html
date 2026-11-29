@@ -28,6 +28,8 @@
   button.danger{background:none;color:var(--bad);padding:4px 8px}
   button.danger:hover{background:#fdecea}
   button.wide{width:100%;margin-top:18px}
+  button.ghost2{width:100%;margin-top:10px;background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  button.ghost2:hover{background:#eef7f1}
   .msg{margin-top:12px;font-size:.9rem;color:var(--bad);min-height:1.2em}
   .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
   .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:left;color:var(--ink);font-size:1rem}
@@ -147,7 +149,7 @@
       <button class="tile" id="goRep"><b><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>রিপোর্ট</b><span>দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 15 · Online (29-Nov-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 16 · Online (29-Nov-2026)</p>
   </section>
 
   <!-- ক্যাশ যোগ -->
@@ -301,7 +303,9 @@
     [`পুরনো ডেটা অনলাইনে তোলা হয়েছে।`,`Old data uploaded online.`],
     [`এই ব্রাউজারে`,`In this browser:`],[`টি ক্যাশ ও`,`cash and`],[`টি খরচের এন্ট্রি আছে।`,`expense entries.`],
     [`ভাউচার নম্বর`,`Voucher No.`],[`কাকে পেইড (Paid To)`,`Paid To`],[`ভাউচার ছাড়া`,`No voucher`],[`টি বিল`,`bills`],[`ভাউচারের মোট`,`Voucher total`],
-    [`একই ভাউচার নম্বর দিলে বিলগুলো এক ভাউচারের নিচে জমা হবে।`,`Bills with the same voucher number are grouped under one voucher.`],
+    [`ভাউচার নম্বর নিজে থেকে সিরিয়ালে বসে। একই ভাউচারের আরও বিল যোগ করা যাবে; পরের ভাউচারে যেতে নিচের বাটন চাপুন। আগে ব্যবহার হওয়া নম্বর আবার নেওয়া যাবে না।`,`The voucher number fills in serially. You can add more bills to the same voucher; press the button below to go to the next voucher. A number already used cannot be used again.`],
+    [`এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।`,`This voucher number is already used.`],
+    [`পরের ভাউচার ➜`,`Next voucher ➜`],
     [`ভাউচার টু রিপোর্ট`,`Voucher to Report`],
     [`ভাউচার নম্বর লিখলে ওই ভাউচারে কোন কোন বিল এন্ট্রি করা আছে তা দেখা ও প্রিন্ট করা যাবে।`,`Enter a voucher number to see and print which bills are entered under that voucher.`],
     [`দেখুন`,`View`],[`এই ভাউচার নম্বরে কোনো বিল পাওয়া যায়নি।`,`No bills found for this voucher number.`],[`টি বিল পাওয়া গেছে`,`bills found`],
@@ -606,7 +610,16 @@
   };
 
   // ---- খরচ ----
-  const ex = {y:null, m:null, d:null, form:false};
+  const ex = {y:null, m:null, d:null, form:false, cur:null};
+  const VCH_START = 6553;   // এই নম্বর পর্যন্ত আগে হয়ে গেছে; সফটওয়্যারে ৬৫৫৪ থেকে শুরু
+  const vNorm = v => String(v || "").trim().toLowerCase();
+  const vchUsed = v => { const k = vNorm(v); return !!k && expList().some(e => vNorm(e.voucher) === k); };
+  function nextVch(){
+    let mx = VCH_START;
+    expList().forEach(e => { const v = String(e.voucher || "").trim(); if (/^\d+$/.test(v) && +v > mx) mx = +v; });
+    if (ex.cur && /^\d+$/.test(ex.cur) && +ex.cur > mx) mx = +ex.cur;
+    return String(mx + 1);
+  }
   const pad = n => String(n).padStart(2,"0");
   const expList = () => EXP;
   const sumCash = (y,m) => cashList().filter(c => c.date.startsWith(`${y}-${pad(m+1)}`)).reduce((a,c) => a + c.amount, 0);
@@ -624,7 +637,7 @@
     return {open, cash:cashIn, exp, bal: open + cashIn - exp};
   }
 
-  function openExp(){ ex.y = ex.m = ex.d = null; ex.form = false; renderExp(); }
+  function openExp(){ ex.y = ex.m = ex.d = null; ex.form = false; ex.cur = null; renderExp(); }
 
   function sumBox(y, m){
     const st = monthStats(y,m), e = st.exp, r = st.bal;
@@ -643,7 +656,7 @@
     if (ex.d !== null) c += ` › <b>${ex.d} ${MONTHS[ex.m]}</b>`;
     cr.innerHTML = c;
     cr.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
-      const l = b.dataset.go; ex.form = false;
+      const l = b.dataset.go; ex.form = false; ex.cur = null;
       if (l === "year") ex.y = ex.m = ex.d = null;
       else if (l === "month") ex.m = ex.d = null;
       else ex.d = null;
@@ -675,7 +688,7 @@
         h += `<button class="m ${t>0?"has":""}" data-d="${d}"><strong>${d}</strong><small>${t>0 ? taka(t) : "—"}</small></button>`;
       }
       box.innerHTML = h + `</div></div>`;
-      box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { ex.d = +b.dataset.d; ex.form = false; renderExp(); });
+      box.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { ex.d = +b.dataset.d; ex.form = false; ex.cur = null; renderExp(); });
       return;
     }
 
@@ -686,12 +699,12 @@
       `<button class="plus" id="expPlus"><i>＋</i> খরচের হিসাব</button></div>`;
     if (ex.form){
       h += `<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:6px">` +
-        `<div class="row"><div><label>ভাউচার নম্বর</label><input id="eVch" list="vchList" autocomplete="off"></div>` +
+        `<div class="row"><div><label>ভাউচার নম্বর</label><input id="eVch" autocomplete="off" inputmode="numeric"></div>` +
         `<div><label>কাকে পেইড (Paid To)</label><input id="ePaid" list="paidList" autocomplete="off"></div></div>` +
-        `<p class="hint">একই ভাউচার নম্বর দিলে বিলগুলো এক ভাউচারের নিচে জমা হবে।</p>` +
+        `<p class="hint">ভাউচার নম্বর নিজে থেকে সিরিয়ালে বসে। একই ভাউচারের আরও বিল যোগ করা যাবে; পরের ভাউচারে যেতে নিচের বাটন চাপুন। আগে ব্যবহার হওয়া নম্বর আবার নেওয়া যাবে না।</p>` +
         `<label>খরচের খাত (তালিকা থেকে বেছে নিন বা নতুন লিখুন)</label><input id="eDesc" list="headList" autocomplete="off">` +
         `<label>কত টাকা খরচ হয়েছে (৳)</label><input id="eAmt" class="amt-in" type="text" inputmode="decimal" autocomplete="off" placeholder="20000+15000"><div class="hint amt-sum" style="margin-top:4px"></div>` +
-        `<button class="wide" id="eSave">খরচ সংরক্ষণ করুন</button><div class="msg" id="eMsg"></div></div>`;
+        `<button class="wide" id="eSave">খরচ সংরক্ষণ করুন</button><button class="ghost2" id="eNext" type="button">পরের ভাউচার ➜</button><div class="msg" id="eMsg"></div></div>`;
     }
     h += `</div><div class="card"><h3 style="margin-top:0">এই দিনের খরচ</h3>`;
     if (!rows.length) h += `<p class="hint">এই দিনে কোনো খরচ যোগ করা হয়নি।</p>`;
@@ -710,14 +723,15 @@
     }
     box.innerHTML = h + `</div>`;
 
-    $("expPlus").onclick = () => { ex.form = !ex.form; renderExp(); };
+    $("expPlus").onclick = () => { ex.form = !ex.form; ex.cur = null; renderExp(); };
     box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
       if (!confirm("এই খরচটি মুছে ফেলবেন?")) return;
       DBX.del("expenses", b.dataset.del);
     });
     if (ex.form){
       fillHeads();
-      $("eVch").focus();
+      $("eVch").value = ex.cur || nextVch();
+      $("eDesc").focus();
       // একই ভাউচারের আগের এন্ট্রি থেকে "কাকে পেইড" নিজে বসে যাবে
       const fillPaid = () => {
         const k = $("eVch").value.trim().toLowerCase();
@@ -733,11 +747,18 @@
         const desc = $("eDesc").value.trim(), amt = parseAmt($("eAmt").value), m = $("eMsg");
         if (!desc) return m.textContent = "খরচের খাত লিখুন বা বেছে নিন।";
         if (!(amt > 0)) return m.textContent = "সঠিক টাকার পরিমাণ দিন।";
+        if (vch && vNorm(vch) !== vNorm(ex.cur) && vchUsed(vch)) return m.textContent = "এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।";
         m.textContent = "";
+        if (vch) ex.cur = vch;
         $("eDesc").value = ""; $("eAmt").value = ""; $("eAmt").dispatchEvent(new Event("input", {bubbles:true})); ex.lastAuto = paid; $("eDesc").focus();
         DBX.add("expenses", {id: newId(), date, desc, amount: amt, voucher: vch, paidTo: paid, by: userEmail()});
       };
       $("eSave").onclick = doSave;
+      $("eNext").onclick = () => {
+        ex.cur = null; $("eVch").value = nextVch(); $("ePaid").value = ""; ex.lastAuto = "";
+        $("eDesc").value = ""; $("eAmt").value = ""; $("eAmt").dispatchEvent(new Event("input", {bubbles:true}));
+        $("eMsg").textContent = ""; $("eDesc").focus();
+      };
       $("eAmt").addEventListener("keydown", e => { if (e.key === "Enter") doSave(); });
     }
   }
@@ -1089,7 +1110,9 @@
     } else {
       const desc = $("edDesc").value.trim();
       if (!desc) return void (m.textContent = "খরচের খাত লিখুন বা বেছে নিন।");
-      upd = Object.assign({}, e, {date, amount: amt, desc, voucher: $("edVch").value.trim(), paidTo: $("edPaid").value.trim()});
+      const nv = $("edVch").value.trim();
+      if (nv && vNorm(nv) !== vNorm(e.voucher) && vchUsed(nv)) return void (m.textContent = "এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।");
+      upd = Object.assign({}, e, {date, amount: amt, desc, voucher: nv, paidTo: $("edPaid").value.trim()});
     }
     upd.editedBy = userEmail();
     closeEdit();
