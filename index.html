@@ -149,7 +149,7 @@
       <button class="tile" id="goRep"><b><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>রিপোর্ট</b><span>দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 17 · Online (30-Nov-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 18 · Online (30-Nov-2026)</p>
   </section>
 
   <!-- ক্যাশ যোগ -->
@@ -307,7 +307,7 @@
     [`এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।`,`This voucher number is already used.`],
     [`পরের ভাউচার ➜`,`Next voucher ➜`],
     [`ভাউচার এডিট`,`Edit voucher`],[`ভাউচার মুছুন`,`Delete voucher`],[`ভাউচারের সব বিল এডিট করুন`,`Edit all bills of this voucher`],
-    [`এই ভাউচারের সব বিলে তারিখ, ভাউচার নম্বর ও Paid To একসাথে বদলাবে। টাকা ও খাত আলাদা বিলের এডিটে বদলান।`,`Date, voucher number and Paid To will change on all bills of this voucher. Change amount and head in each bill's own edit.`],
+    [`তারিখ, ভাউচার নম্বর ও Paid To এই ভাউচারের সব বিলে বদলাবে। নিচে প্রতিটি বিলের খাত ও টাকাও বদলানো যাবে।`,`Date, voucher number and Paid To change on all bills of this voucher. You can also change each bill's head and amount below.`],
     [`এই ভাউচারের সব বিল মুছে ফেলবেন?`,`Delete all bills of this voucher?`],
     [`ভাউচার টু রিপোর্ট`,`Voucher to Report`],
     [`ভাউচার নম্বর লিখলে ওই ভাউচারে কোন কোন বিল এন্ট্রি করা আছে তা দেখা ও প্রিন্ট করা যাবে।`,`Enter a voucher number to see and print which bills are entered under that voucher.`],
@@ -1087,8 +1087,16 @@
     $("edFields").innerHTML = `<div class="row"><div><label>তারিখ</label><input type="date" id="edDate"></div>` +
       `<div><label>ভাউচার নম্বর</label><input id="edVch" autocomplete="off"></div></div>` +
       `<label>কাকে পেইড (Paid To)</label><input id="edPaid" list="paidList" autocomplete="off">` +
-      `<p class="hint">এই ভাউচারের সব বিলে তারিখ, ভাউচার নম্বর ও Paid To একসাথে বদলাবে। টাকা ও খাত আলাদা বিলের এডিটে বদলান।</p>`;
+      `<p class="hint">তারিখ, ভাউচার নম্বর ও Paid To এই ভাউচারের সব বিলে বদলাবে। নিচে প্রতিটি বিলের খাত ও টাকাও বদলানো যাবে।</p>` +
+      `<div id="vdRows"></div>`;
     const first = expList().find(e => e.id === ids[0]);
+    $("vdRows").innerHTML = ids.map((id, i) => {
+      const x = expList().find(e => e.id === id) || {};
+      return `<div class="row" style="align-items:end"><div><label>খরচের খাত</label><input id="vdDesc${i}" list="headList" autocomplete="off"></div>` +
+        `<div><label>টাকা (৳)</label><input id="vdAmt${i}" class="amt-in" type="text" inputmode="decimal" autocomplete="off"><div class="hint amt-sum" style="margin-top:4px"></div></div></div>`;
+    }).join("");
+    fillHeads();
+    ids.forEach((id, i) => { const x = expList().find(e => e.id === id) || {}; $("vdDesc" + i).value = x.desc || ""; $("vdAmt" + i).value = x.amount || ""; });
     $("edDate").value = date; $("edVch").value = k; $("edPaid").value = (first && first.paidTo) || "";
     $("editModal").classList.remove("hidden");
   }
@@ -1130,7 +1138,14 @@
       const date = $("edDate").value, nv = $("edVch").value.trim(), paid = $("edPaid").value.trim();
       if (!date) return void (m.textContent = "তারিখ দিন।");
       if (nv && vNorm(nv) !== vNorm(edCtx.k) && vchUsed(nv)) return void (m.textContent = "এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।");
-      const list = expList().filter(x => edCtx.ids.indexOf(x.id) >= 0).map(x => Object.assign({}, x, {date, voucher: nv, paidTo: paid, editedBy: userEmail()}));
+      const list = [];
+      for (let i = 0; i < edCtx.ids.length; i++){
+        const x = expList().find(e => e.id === edCtx.ids[i]); if (!x) continue;
+        const desc = $("vdDesc" + i).value.trim(), amt = parseAmt($("vdAmt" + i).value);
+        if (!desc) return void (m.textContent = "খরচের খাত লিখুন বা বেছে নিন।");
+        if (!(amt > 0)) return void (m.textContent = "সঠিক টাকার পরিমাণ দিন।");
+        list.push(Object.assign({}, x, {date, voucher: nv, paidTo: paid, desc, amount: amt, editedBy: userEmail()}));
+      }
       closeEdit();
       DBX.many("expenses", list);
       return;
