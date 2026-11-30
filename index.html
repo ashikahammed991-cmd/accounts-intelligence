@@ -149,7 +149,7 @@
       <button class="tile" id="goRep"><b><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>রিপোর্ট</b><span>দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 16 · Online (29-Nov-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 17 · Online (30-Nov-2026)</p>
   </section>
 
   <!-- ক্যাশ যোগ -->
@@ -306,6 +306,9 @@
     [`ভাউচার নম্বর নিজে থেকে সিরিয়ালে বসে। একই ভাউচারের আরও বিল যোগ করা যাবে; পরের ভাউচারে যেতে নিচের বাটন চাপুন। আগে ব্যবহার হওয়া নম্বর আবার নেওয়া যাবে না।`,`The voucher number fills in serially. You can add more bills to the same voucher; press the button below to go to the next voucher. A number already used cannot be used again.`],
     [`এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।`,`This voucher number is already used.`],
     [`পরের ভাউচার ➜`,`Next voucher ➜`],
+    [`ভাউচার এডিট`,`Edit voucher`],[`ভাউচার মুছুন`,`Delete voucher`],[`ভাউচারের সব বিল এডিট করুন`,`Edit all bills of this voucher`],
+    [`এই ভাউচারের সব বিলে তারিখ, ভাউচার নম্বর ও Paid To একসাথে বদলাবে। টাকা ও খাত আলাদা বিলের এডিটে বদলান।`,`Date, voucher number and Paid To will change on all bills of this voucher. Change amount and head in each bill's own edit.`],
+    [`এই ভাউচারের সব বিল মুছে ফেলবেন?`,`Delete all bills of this voucher?`],
     [`ভাউচার টু রিপোর্ট`,`Voucher to Report`],
     [`ভাউচার নম্বর লিখলে ওই ভাউচারে কোন কোন বিল এন্ট্রি করা আছে তা দেখা ও প্রিন্ট করা যাবে।`,`Enter a voucher number to see and print which bills are entered under that voucher.`],
     [`দেখুন`,`View`],[`এই ভাউচার নম্বরে কোনো বিল পাওয়া যায়নি।`,`No bills found for this voucher number.`],[`টি বিল পাওয়া গেছে`,`bills found`],
@@ -716,7 +719,8 @@
       h += `<table><thead><tr><th>খরচের খাত</th><th>কাকে পেইড (Paid To)</th><th class="amt">টাকা</th><th></th></tr></thead><tbody>`;
       keys.forEach(k => {
         const g = groups.get(k), gt = g.reduce((a, e) => a + e.amount, 0);
-        h += `<tr class="vgroup"><td colspan="4"><b>${k ? 'ভাউচার নম্বর: <span translate="no">' + esc(k) + '</span>' : 'ভাউচার ছাড়া'}</b> · ${g.length} টি বিল · ভাউচারের মোট ${taka(gt)}</td></tr>`;
+        h += `<tr class="vgroup"><td colspan="3"><b>${k ? 'ভাউচার নম্বর: <span translate="no">' + esc(k) + '</span>' : 'ভাউচার ছাড়া'}</b> · ${g.length} টি বিল · ভাউচারের মোট ${taka(gt)}</td>` +
+          `<td style="white-space:nowrap;text-align:right">${k ? `<button class="edit" data-vedit="${esc(k)}">ভাউচার এডিট</button>` : ""}<button class="danger" data-vdel="${esc(k)}">ভাউচার মুছুন</button></td></tr>`;
         g.forEach(e => { h += `<tr><td translate="no">${esc(e.desc)}</td><td translate="no">${esc(e.paidTo || "—")}</td><td class="amt">${taka(e.amount)}</td><td style="white-space:nowrap"><button class="edit" data-kind="expenses" data-edit="${e.id}">এডিট</button><button class="danger" data-del="${e.id}">মুছুন</button></td></tr>`; });
       });
       h += `</tbody></table><div class="total"><span>এই দিনের মোট খরচ</span><span>${taka(dayTotal)}</span></div>`;
@@ -728,6 +732,14 @@
       if (!confirm("এই খরচটি মুছে ফেলবেন?")) return;
       DBX.del("expenses", b.dataset.del);
     });
+    const vGroup = k => rows.filter(e => String(e.voucher || "").trim() === k);
+    box.querySelectorAll("[data-vdel]").forEach(b => b.onclick = () => {
+      const k = b.dataset.vdel, g = vGroup(k);
+      if (!g.length) return;
+      if (!confirm("এই ভাউচারের সব বিল মুছে ফেলবেন?\n" + (k || "—") + " · " + g.length + " টি বিল · " + taka(g.reduce((a, e) => a + e.amount, 0)))) return;
+      g.forEach(e => DBX.del("expenses", e.id));
+    });
+    box.querySelectorAll("[data-vedit]").forEach(b => b.onclick = () => openVEdit(b.dataset.vedit, date, vGroup(b.dataset.vedit).map(e => e.id)));
     if (ex.form){
       fillHeads();
       $("eVch").value = ex.cur || nextVch();
@@ -1067,6 +1079,19 @@
 
   // ---- এন্ট্রি এডিট ----
   let edCtx = null;
+  function openVEdit(k, date, ids){
+    if (!ids.length) return;
+    edCtx = {kind:"voucher", k, ids};
+    $("edMsg").textContent = "";
+    $("edTitle").textContent = "ভাউচারের সব বিল এডিট করুন";
+    $("edFields").innerHTML = `<div class="row"><div><label>তারিখ</label><input type="date" id="edDate"></div>` +
+      `<div><label>ভাউচার নম্বর</label><input id="edVch" autocomplete="off"></div></div>` +
+      `<label>কাকে পেইড (Paid To)</label><input id="edPaid" list="paidList" autocomplete="off">` +
+      `<p class="hint">এই ভাউচারের সব বিলে তারিখ, ভাউচার নম্বর ও Paid To একসাথে বদলাবে। টাকা ও খাত আলাদা বিলের এডিটে বদলান।</p>`;
+    const first = expList().find(e => e.id === ids[0]);
+    $("edDate").value = date; $("edVch").value = k; $("edPaid").value = (first && first.paidTo) || "";
+    $("editModal").classList.remove("hidden");
+  }
   function closeEdit(){ edCtx = null; $("editModal").classList.add("hidden"); }
   function openEdit(kind, id){
     const e = (kind === "cash" ? cashList() : expList()).find(x => x.id === id);
@@ -1101,6 +1126,15 @@
   $("edSave").onclick = () => {
     if (!edCtx) return;
     const kind = edCtx.kind, e = edCtx.e, m = $("edMsg");
+    if (kind === "voucher"){
+      const date = $("edDate").value, nv = $("edVch").value.trim(), paid = $("edPaid").value.trim();
+      if (!date) return void (m.textContent = "তারিখ দিন।");
+      if (nv && vNorm(nv) !== vNorm(edCtx.k) && vchUsed(nv)) return void (m.textContent = "এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।");
+      const list = expList().filter(x => edCtx.ids.indexOf(x.id) >= 0).map(x => Object.assign({}, x, {date, voucher: nv, paidTo: paid, editedBy: userEmail()}));
+      closeEdit();
+      DBX.many("expenses", list);
+      return;
+    }
     const date = $("edDate").value, amt = parseAmt($("edAmt").value);
     if (!date) return void (m.textContent = "তারিখ দিন।");
     if (!(amt > 0)) return void (m.textContent = "সঠিক টাকার পরিমাণ দিন।");
