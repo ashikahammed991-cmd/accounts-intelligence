@@ -28,6 +28,10 @@
   button.danger{background:none;color:var(--bad);padding:4px 8px}
   button.danger:hover{background:#fdecea}
   button.wide{width:100%;margin-top:18px}
+  .cih-big{font-size:2rem;font-weight:700;color:var(--brand)} .cih-big.neg{color:var(--bad)}
+  .cih-in{width:110px;padding:8px 10px}
+  .cih-res{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f1f3f8;color:var(--muted);font-weight:600}
+  .cih-res.ok{background:#e6f4ec;color:#16613c} .cih-res.bad{background:#fdeaea;color:#c0392b}
   button.ghost2{width:100%;margin-top:10px;background:#fff;color:var(--brand);border:1px solid var(--brand)}
   button.ghost2:hover{background:#eef7f1}
   .msg{margin-top:12px;font-size:.9rem;color:var(--bad);min-height:1.2em}
@@ -148,7 +152,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 19 · Online (30-Nov-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 20 · Online (30-Nov-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -170,7 +174,7 @@
       <button class="link" data-back>← মেনুতে ফিরুন</button>
     </div>
     <h2 style="margin:0 0 14px">ক্যাশ ইন হ্যান্ডস</h2>
-    <div class="card"><p class="hint">এই অংশের কাজ পরে যোগ করা হবে।</p></div>
+    <div id="cihBody"></div>
   </section>
 
   <!-- ক্যাশ যোগ -->
@@ -281,7 +285,7 @@
     [`ক্যাশ যোগ করুন`,`Add Cash`],[`হেড অফিস থেকে আনা ক্যাশ ও মাসভিত্তিক রেকর্ড`,`Cash brought from head office, with month-wise records`],
     [`সাল → মাস → দিন অনুযায়ী খরচের হিসাব ও অবশিষ্ট টাকা`,`Expense records by year → month → day, with remaining balance`],
     [`দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)`,`Daily / monthly / yearly cash & expense statement (Excel, PDF, Print)`],
-    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
+    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
     [`রিপোর্ট`,`Report`],[`ব্যাকআপ`,`Backup`],[`টাকার পরিমাণ (৳)`,`Amount (৳)`],[`নোট / ভাউচার নম্বর (ঐচ্ছিক)`,`Note / voucher no. (optional)`],
     [`মাসভিত্তিক রেকর্ড`,`Month-wise Records`],[`সংরক্ষণ করুন`,`Save`],[`বছর:`,`Year:`],
     [`ডেটা এই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে ফেললে বা অন্য কম্পিউটারে গেলে ডেটা পাওয়া যাবে না, তাই নিয়মিত ব্যাকআপ রাখুন।`,`Data is stored in this browser. If you clear the browser data or use another computer, the data will not be available, so keep regular backups.`],
@@ -368,7 +372,8 @@
     obs.observe(document.body, OBS);
   });
   function rerender(){
-    if (curView === "cashView") render();
+    if (curView === "cihView") renderCih();
+    else if (curView === "cashView") render();
     else if (curView === "expView") renderExp();
     else if (curView === "repView") renderRep();
   }
@@ -557,7 +562,7 @@
   // ---- নেভিগেশন ----
   document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : "menuView"));
   $("goAcc").onclick = () => show("accView");
-  $("goCih").onclick = () => show("cihView");
+  $("goCih").onclick = () => { renderCih(); show("cihView"); };
   $("goCash").onclick = () => { openCash(); show("cashView"); };
   $("goExp").onclick = () => { openExp(); show("expView"); };
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
@@ -661,6 +666,46 @@
     const cashIn = sumOf(inM.filter(c => !isOpen(c)));
     const exp = sumOf(exps.filter(e => e.date.startsWith(pre)));
     return {open, cash:cashIn, exp, bal: open + cashIn - exp};
+  }
+
+  // ---- ক্যাশ ইন হ্যান্ডস ----
+  const NOTES = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+  const K_NOTES = "ai_cash_notes";
+  const cih = {counts: {}};
+  try { cih.counts = JSON.parse(localStorage.getItem(K_NOTES) || "{}") || {}; } catch(e){}
+  const cihSave = () => { try { localStorage.setItem(K_NOTES, JSON.stringify(cih.counts)); } catch(e){} };
+  const cihCount = d => { const n = parseInt(cih.counts[d], 10); return n > 0 ? n : 0; };
+  function cihRemain(){ return Math.round((sumOf(cashList()) - sumOf(expList())) * 100) / 100; }
+  function cihUpdate(){
+    const rem = cihRemain();
+    let tot = 0, any = false;
+    NOTES.forEach(d => { const c = cihCount(d); tot += c * d; if (c) any = true; if ($("cihL" + d)) $("cihL" + d).textContent = c ? taka(c * d) : "—"; });
+    $("cihTot").textContent = taka(tot);
+    const diff = Math.round((tot - rem) * 100) / 100, box = $("cihRes");
+    if (!any){ box.className = "cih-res"; box.textContent = "নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।"; }
+    else if (diff === 0){ box.className = "cih-res ok"; box.textContent = "✓ হিসাব মিলেছে"; }
+    else {
+      box.className = "cih-res bad";
+      box.textContent = "✗ হিসাব মিলছে না — " + taka(Math.abs(diff)) + (diff < 0 ? " কম আছে" : " বেশি আছে");
+    }
+  }
+  function renderCih(){
+    const cin = sumOf(cashList()), exp = sumOf(expList()), rem = cihRemain();
+    let h = `<div class="card"><h3 style="margin-top:0">ক্যাশ</h3>` +
+      `<div class="cih-big ${rem < 0 ? "neg" : ""}">${taka(rem)}</div><div class="hint">খরচের পর অবশিষ্ট ক্যাশ</div>` +
+      `<div class="row" style="margin-top:10px"><div><div class="hint">মোট ক্যাশ যোগ</div><b>${taka(cin)}</b></div><div><div class="hint">মোট খরচ</div><b>${taka(exp)}</b></div></div></div>` +
+      `<div class="card"><div class="bar"><h3 style="margin:0">ক্যাশ পার্টিকুলার</h3><button class="edit" id="cihClear" type="button">সব মুছুন</button></div>` +
+      `<table><thead><tr><th>নোট</th><th>সংখ্যা</th><th class="amt">টাকা</th></tr></thead><tbody>` +
+      NOTES.map(d => `<tr><td><b>${taka(d)}</b></td><td><input id="cihN${d}" class="cih-in" type="number" min="0" step="1" inputmode="numeric" data-d="${d}" value="${cihCount(d) || ""}"></td><td class="amt" id="cihL${d}">—</td></tr>`).join("") +
+      `</tbody></table><div class="total"><span>নোটের মোট</span><span id="cihTot"></span></div><div class="cih-res" id="cihRes"></div></div>`;
+    $("cihBody").innerHTML = h;
+    $("cihBody").querySelectorAll(".cih-in").forEach(i => i.addEventListener("input", () => {
+      const v = parseInt(i.value, 10);
+      if (v > 0) cih.counts[i.dataset.d] = v; else delete cih.counts[i.dataset.d];
+      cihSave(); cihUpdate();
+    }));
+    $("cihClear").onclick = () => { if (!confirm("সব নোটের সংখ্যা মুছে ফেলবেন?")) return; cih.counts = {}; cihSave(); renderCih(); };
+    cihUpdate();
   }
 
   function openExp(){ ex.y = ex.m = ex.d = null; ex.form = false; ex.cur = null; renderExp(); }
