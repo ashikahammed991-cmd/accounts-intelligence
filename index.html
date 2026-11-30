@@ -152,7 +152,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 21 · Online (30-Nov-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 23 · Online (30-Nov-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -195,7 +195,26 @@
       <button class="link" data-back="cih">← ক্যাশ ইন হ্যান্ডসে ফিরুন</button>
     </div>
     <h2 style="margin:0 0 14px">I.O.U</h2>
-    <div class="card"><p class="hint">এই অংশের কাজ পরে যোগ করা হবে।</p></div>
+    <div class="menu">
+      <button class="tile" id="goGive"><b><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>Give I.O.U</b><span>I.O.U দেওয়া ও চলমান তালিকা</span></button>
+      <button class="tile" id="goRet"><b><svg viewBox="0 0 24 24"><path d="M12 20V9"/><path d="M7.5 13.5L12 9l4.5 4.5"/><path d="M5 5h14"/></svg>Return I.O.U</b><span>I.O.U এর টাকা ফেরত নেওয়া</span></button>
+    </div>
+  </section>
+
+  <section class="hidden" id="iouGiveView">
+    <div class="bar" style="margin-bottom:14px">
+      <button class="link" data-back="iou">← I.O.U তে ফিরুন</button>
+    </div>
+    <h2 style="margin:0 0 14px">Give I.O.U</h2>
+    <div id="iouGiveBody"></div>
+  </section>
+
+  <section class="hidden" id="iouRetView">
+    <div class="bar" style="margin-bottom:14px">
+      <button class="link" data-back="iou">← I.O.U তে ফিরুন</button>
+    </div>
+    <h2 style="margin:0 0 14px">Return I.O.U</h2>
+    <div id="iouRetBody"></div>
   </section>
 
   <!-- ক্যাশ যোগ -->
@@ -306,7 +325,7 @@
     [`ক্যাশ যোগ করুন`,`Add Cash`],[`হেড অফিস থেকে আনা ক্যাশ ও মাসভিত্তিক রেকর্ড`,`Cash brought from head office, with month-wise records`],
     [`সাল → মাস → দিন অনুযায়ী খরচের হিসাব ও অবশিষ্ট টাকা`,`Expense records by year → month → day, with remaining balance`],
     [`দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)`,`Daily / monthly / yearly cash & expense statement (Excel, PDF, Print)`],
-    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
+    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`নাম লিখুন।`,`Enter the name.`],[`আইডি নং লিখুন।`,`Enter the ID no.`],[`সঠিক এমাউন্ট দিন।`,`Enter a valid amount.`],[`নাম`,`Name`],[`আইডি নং`,`ID No.`],[`পদবী`,`Designation`],[`এমাউন্ট (৳)`,`Amount (৳)`],[`সেভ করুন`,`Save`],[`কোনো চলমান I.O.U নেই।`,`No running I.O.U.`],[`মোট বাকি I.O.U`,`Total outstanding I.O.U`],[`জমা`,`Returned`],[`বাকি`,`Balance`],[`খুঁজুন`,`Find`],[`এই আইডিতে কোনো I.O.U পাওয়া যায়নি।`,`No I.O.U found for this ID.`],[`পরিশোধিত`,`Paid`],[`মোট বাকি`,`Total balance`],[`রিটার্ন এমাউন্ট (৳)`,`Return amount (৳)`],[`রিটার্ন সেভ করুন`,`Save return`],[`এই আইডির সব I.O.U পরিশোধ হয়েছে।`,`All I.O.U of this ID are paid.`],[`I.O.U এডিট করুন`,`Edit I.O.U`],[`I.O.U বাকি (বাদ)`,`I.O.U balance (deducted)`],[`সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। `,`Full amount returned, I.O.U closed. `],[` ক্যাশে যোগ হয়েছে।`,` added to cash.`],[` জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি `,` returned and added to cash. Balance `],[`বাকি `,`Balance `],[` এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।`,` cannot be exceeded.`],[`ইতিমধ্যে `,`Already `],[` জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।`,` returned; amount cannot be lower.`],[`I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou ও iouRet যোগ করতে হবে।`,`Could not read I.O.U data. Add iou and iouRet to Firebase Rules.`],[`← I.O.U তে ফিরুন`,`← Back to I.O.U`],[`I.O.U দেওয়া ও চলমান তালিকা`,`Give I.O.U and running list`],[`I.O.U এর টাকা ফেরত নেওয়া`,`Take back I.O.U money`],[`নতুন I.O.U`,`New I.O.U`],[`চলমান I.O.U`,`Running I.O.U`],[`আইডি নাম্বার`,`ID Number`],[`I.O.U নেওয়ার তারিখ`,`I.O.U date`],[`I.O.U নেওয়ার তারিখ দিন।`,`Enter the I.O.U date.`],[`তারিখ`,`Date`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
     [`রিপোর্ট`,`Report`],[`ব্যাকআপ`,`Backup`],[`টাকার পরিমাণ (৳)`,`Amount (৳)`],[`নোট / ভাউচার নম্বর (ঐচ্ছিক)`,`Note / voucher no. (optional)`],
     [`মাসভিত্তিক রেকর্ড`,`Month-wise Records`],[`সংরক্ষণ করুন`,`Save`],[`বছর:`,`Year:`],
     [`ডেটা এই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে ফেললে বা অন্য কম্পিউটারে গেলে ডেটা পাওয়া যাবে না, তাই নিয়মিত ব্যাকআপ রাখুন।`,`Data is stored in this browser. If you clear the browser data or use another computer, the data will not be available, so keep regular backups.`],
@@ -394,6 +413,7 @@
   });
   function rerender(){
     if (curView === "cihCashView") renderCih();
+    else if (curView === "iouGiveView" || curView === "iouRetView") renderIou();
     else if (curView === "cashView") render();
     else if (curView === "expView") renderExp();
     else if (curView === "repView") renderRep();
@@ -417,7 +437,7 @@
     for (let y = lo; y <= hi; y++) o += `<option value="${y}" ${y === cur ? "selected" : ""}>${y}</option>`;
     return `<div class="card"><h3 style="margin-top:0">সাল বেছে নিন</h3><div class="bar" style="justify-content:flex-start"><select id="${sel}" style="width:170px">${o}</select><button id="${btn}">চালিয়ে যান</button></div></div>`;
   }
-  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cihCashView","iouView","cashView","expView","repView","backupView"];
+  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cihCashView","iouView","iouGiveView","iouRetView","cashView","expView","repView","backupView"];
 
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
   const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -470,6 +490,7 @@
     appId: "1:466697470874:web:ff5ac955c44dfb292df023"
   };
   let fb = null, CASH = [], EXP = [], currentUser = null, loaded = {cash:false, exp:false}, unsubs = [];
+  let IOU = [], IOUR = [], iouErr = "";
   const userEmail = () => currentUser ? (currentUser.email || "") : "";
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
   const sane = list => list.filter(x => x && x.id && x.date && x.amount > 0).map(x => JSON.parse(JSON.stringify(x)));
@@ -520,6 +541,12 @@
       const ids = ["eVch","ePaid","eDesc","eAmt"], vals = ids.map(i => $(i) ? $(i).value : ""), f = document.activeElement && document.activeElement.id;
       renderExp();
       if ($("eDesc")){ ids.forEach((i, n) => { if ($(i)) $(i).value = vals[n]; }); if ($("eAmt")) $("eAmt").dispatchEvent(new Event("input", {bubbles:true})); if (f && $(f)) $(f).focus(); }
+    } else if (curView === "iouGiveView" || curView === "iouRetView"){
+      const ids = ["iName","iEmp","iPost","iDate","iAmt","rId","rAmt"], vals = ids.map(i => $(i) ? $(i).value : ""), f = document.activeElement && document.activeElement.id;
+      renderIou();
+      ids.forEach((i, n) => { if ($(i)) $(i).value = vals[n]; });
+      ["iAmt","rAmt"].forEach(i => { if ($(i)) $(i).dispatchEvent(new Event("input", {bubbles:true})); });
+      if (f && $(f)) $(f).focus();
     } else rerender();
   }
   function dataChanged(){
@@ -530,7 +557,7 @@
   function onUser(u){
     currentUser = u;
     unsubs.forEach(f => { try { f(); } catch(e){} });
-    unsubs = []; CASH = []; EXP = []; loaded = {cash:false, exp:false};
+    unsubs = []; CASH = []; EXP = []; IOU = []; IOUR = []; iouErr = ""; loaded = {cash:false, exp:false};
     if (!u){ setStatus("ok"); show("loginView"); return; }
     setStatus("loading");
     const listen = (name, key, set) => unsubs.push(fb.F.onSnapshot(fb.F.collection(fb.db, name),
@@ -538,6 +565,11 @@
       err => setStatus("error", err)));
     listen("cash", "cash", v => { CASH = v; });
     listen("expenses", "exp", v => { EXP = v; });
+    const listenSoft = (name, set) => unsubs.push(fb.F.onSnapshot(fb.F.collection(fb.db, name),
+      snap => { set(snap.docs.map(d => Object.assign({id: d.id}, d.data()))); iouErr = ""; dataChanged(); },
+      err => { iouErr = errText(err) || "error"; dataChanged(); }));
+    listenSoft("iou", v => { IOU = v; });
+    listenSoft("iouRet", v => { IOUR = v; });
     show("menuView");
   }
 
@@ -581,11 +613,13 @@
   };
 
   // ---- নেভিগেশন ----
-  document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : b.dataset.back === "cih" ? "cihView" : "menuView"));
+  document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : b.dataset.back === "cih" ? "cihView" : b.dataset.back === "iou" ? "iouView" : "menuView"));
   $("goAcc").onclick = () => show("accView");
   $("goCih").onclick = () => show("cihView");
   $("goCihCash").onclick = () => { renderCih(); show("cihCashView"); };
   $("goIou").onclick = () => show("iouView");
+  $("goGive").onclick = () => { iou.rmsg = ""; renderIou(); show("iouGiveView"); };
+  $("goRet").onclick = () => { iou.rmsg = ""; renderIou(); show("iouRetView"); };
   $("goCash").onclick = () => { openCash(); show("cashView"); };
   $("goExp").onclick = () => { openExp(); show("expView"); };
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
@@ -691,6 +725,100 @@
     return {open, cash:cashIn, exp, bal: open + cashIn - exp};
   }
 
+  // ---- I.O.U ----
+  const iou = {form:false, rid:"", rmsg:"", rok:false};
+  const iouRet = i => r2(IOUR.filter(r => r.iouId === i.id).reduce((a, r) => a + r.amount, 0));
+  const iouLeft = i => r2(i.amount - iouRet(i));
+  const iouOutstanding = () => r2(IOU.reduce((a, i) => a + Math.max(0, iouLeft(i)), 0));
+  const todayStr = () => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`; };
+  const byId = (a, b) => a.id < b.id ? -1 : 1;
+  const personIous = id => { const k = vNorm(id); return k ? IOU.filter(i => vNorm(i.empId) === k).sort(byId) : []; };
+
+  function renderIou(){
+    const open = IOU.filter(i => iouLeft(i) > 0).sort(byId);
+    const errH = iouErr ? `<div class="status bad">I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou ও iouRet যোগ করতে হবে। <span translate="no">(${esc(iouErr)})</span></div>` : "";
+    let h = errH;
+    // Give I.O.U
+    h += `<div class="card"><div class="bar"><h3 style="margin:0">নতুন I.O.U</h3><button class="plus" id="iouPlus"><i>＋</i> I.O.U</button></div>`;
+    if (iou.form){
+      h += `<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:6px">` +
+        `<div class="row"><div><label>নাম</label><input id="iName" autocomplete="off"></div><div><label>পদবী</label><input id="iPost" autocomplete="off"></div></div>` +
+        `<div class="row"><div><label>আইডি নাম্বার</label><input id="iEmp" autocomplete="off"></div><div><label>I.O.U নেওয়ার তারিখ</label><input type="date" id="iDate"></div></div>` +
+        `<label>এমাউন্ট (৳)</label><input id="iAmt" class="amt-in" type="text" inputmode="decimal" autocomplete="off" placeholder="20000+15000"><div class="hint amt-sum" style="margin-top:4px"></div>` +
+        `<button class="wide" id="iSave">সেভ করুন</button><div class="msg" id="iMsg"></div></div>`;
+    }
+    h += `</div><div class="card"><h3 style="margin-top:0">চলমান I.O.U</h3><div>`;
+    if (!open.length) h += `<p class="hint">কোনো চলমান I.O.U নেই।</p>`;
+    else {
+      h += `<table><thead><tr><th>নাম</th><th>আইডি নং</th><th>পদবী</th><th>তারিখ</th><th class="amt">I.O.U</th><th class="amt">জমা</th><th class="amt">বাকি</th><th></th></tr></thead><tbody>` +
+        open.map(i => `<tr><td translate="no">${esc(i.name || "")}</td><td translate="no">${esc(i.empId || "")}</td><td translate="no">${esc(i.post || "—")}</td><td translate="no">${esc(i.date || "")}</td><td class="amt">${taka(i.amount)}</td><td class="amt">${taka(iouRet(i))}</td><td class="amt"><b>${taka(iouLeft(i))}</b></td><td><button class="edit" data-iedit="${i.id}">এডিট</button></td></tr>`).join("") +
+        `</tbody></table><div class="total"><span>মোট বাকি I.O.U</span><span>${taka(iouOutstanding())}</span></div>`;
+    }
+    h += `</div></div>`;
+    const giveH = h;
+    // Return I.O.U
+    h = errH + `<div class="card"><div class="row" style="align-items:end"><div><label>আইডি নাম্বার</label><input id="rId" autocomplete="off"></div><div><button class="wide" id="rFind" style="margin-top:0">খুঁজুন</button></div></div>`;
+    if (iou.rid){
+      const ps = personIous(iou.rid);
+      if (!ps.length) h += `<p class="msg">এই আইডিতে কোনো I.O.U পাওয়া যায়নি।</p>`;
+      else {
+        const left = r2(ps.reduce((a, i) => a + Math.max(0, iouLeft(i)), 0));
+        const last = ps[ps.length - 1];
+        h += `<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><div><b translate="no">${esc(last.name || "")}</b> · <span translate="no">${esc(last.empId || "")}</span> · <span translate="no">${esc(last.post || "—")}</span></div>` +
+          `<table><thead><tr><th>তারিখ</th><th class="amt">I.O.U</th><th class="amt">জমা</th><th class="amt">বাকি</th></tr></thead><tbody>` +
+          ps.map(i => `<tr><td translate="no">${esc(i.date || "")}</td><td class="amt">${taka(i.amount)}</td><td class="amt">${taka(iouRet(i))}</td><td class="amt">${iouLeft(i) > 0 ? taka(iouLeft(i)) : "পরিশোধিত"}</td></tr>`).join("") +
+          `</tbody></table><div class="total"><span>মোট বাকি</span><span>${taka(left)}</span></div>`;
+        if (left > 0) h += `<label>রিটার্ন এমাউন্ট (৳)</label><input id="rAmt" class="amt-in" type="text" inputmode="decimal" autocomplete="off" placeholder="20000+15000"><div class="hint amt-sum" style="margin-top:4px"></div><button class="wide" id="rSave">রিটার্ন সেভ করুন</button>`;
+        else h += `<p class="hint">এই আইডির সব I.O.U পরিশোধ হয়েছে।</p>`;
+        h += `</div>`;
+      }
+    }
+    h += `<div class="${iou.rok ? "ok" : "msg"}" id="rMsg" style="margin-top:12px">${iou.rmsg ? esc(iou.rmsg) : ""}</div></div>`;
+    $("iouGiveBody").innerHTML = giveH; $("iouRetBody").innerHTML = h;
+    if (iou.form && $("iDate") && !$("iDate").value) $("iDate").value = todayStr();
+
+    $("iouPlus").onclick = () => { iou.form = !iou.form; renderIou(); if (iou.form) $("iName").focus(); };
+    if (iou.form) $("iSave").onclick = () => {
+      const name = $("iName").value.trim(), emp = $("iEmp").value.trim(), post = $("iPost").value.trim(), amt = parseAmt($("iAmt").value), idate = $("iDate").value, m = $("iMsg");
+      if (!name) return void (m.textContent = "নাম লিখুন।");
+      if (!emp) return void (m.textContent = "আইডি নং লিখুন।");
+      if (!idate) return void (m.textContent = "I.O.U নেওয়ার তারিখ দিন।");
+      if (!(amt > 0)) return void (m.textContent = "সঠিক এমাউন্ট দিন।");
+      DBX.add("iou", {id: newId(), date: idate, name, empId: emp, post, amount: amt, by: userEmail()});
+      iou.form = false; renderIou();
+    };
+    $("iouGiveBody").querySelectorAll("[data-iedit]").forEach(b => b.onclick = () => openIouEdit(b.dataset.iedit));
+    const find = () => { iou.rid = $("rId").value.trim(); iou.rmsg = ""; iou.rok = false; const v = $("rId").value; renderIou(); $("rId").value = v; };
+    $("rFind").onclick = find;
+    $("rId").addEventListener("keydown", e => { if (e.key === "Enter") find(); });
+    if ($("rId") && iou.rid && !$("rId").value) $("rId").value = iou.rid;
+    if ($("rSave")) $("rSave").onclick = () => {
+      const ps = personIous(iou.rid).filter(i => iouLeft(i) > 0), amt = parseAmt($("rAmt").value), m = $("rMsg");
+      const left = r2(ps.reduce((a, i) => a + iouLeft(i), 0));
+      iou.rok = false;
+      if (!(amt > 0)) return void (m.className = "msg", m.textContent = "সঠিক এমাউন্ট দিন।");
+      if (amt > left) return void (m.className = "msg", m.textContent = "বাকি " + taka(left) + " এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।");
+      let rest = amt; const docs = [];
+      ps.forEach(i => { if (rest <= 0) return; const part = r2(Math.min(rest, iouLeft(i))); docs.push({id: newId() + docs.length, date: todayStr(), iouId: i.id, empId: i.empId, amount: part, by: userEmail()}); rest = r2(rest - part); });
+      iou.rok = true;
+      iou.rmsg = amt === left ? "সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। " + taka(amt) + " ক্যাশে যোগ হয়েছে।" : taka(amt) + " জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি " + taka(r2(left - amt)) + "।";
+      $("rAmt").value = "";
+      DBX.many("iouRet", docs).then(ok => { if (!ok){ iou.rok = false; iou.rmsg = ""; renderIou(); } });
+      renderIou();
+    };
+  }
+  function openIouEdit(id){
+    const e = IOU.find(x => x.id === id); if (!e) return;
+    edCtx = {kind:"iou", e};
+    $("edMsg").textContent = "";
+    $("edTitle").textContent = "I.O.U এডিট করুন";
+    $("edFields").innerHTML = `<div class="row"><div><label>নাম</label><input id="edName" autocomplete="off"></div><div><label>আইডি নং</label><input id="edEmp" autocomplete="off"></div></div>` +
+      `<div class="row"><div><label>পদবী</label><input id="edPost" autocomplete="off"></div><div><label>তারিখ</label><input type="date" id="edDate"></div></div>` + `<div class="row"><div>` +
+      `<div><label>এমাউন্ট (৳)</label><input type="text" id="edAmt" class="amt-in" inputmode="decimal" autocomplete="off" placeholder="20000+15000"><div class="hint amt-sum" style="margin-top:4px"></div></div></div>`;
+    $("edName").value = e.name || ""; $("edEmp").value = e.empId || ""; $("edPost").value = e.post || ""; $("edDate").value = e.date || ""; $("edAmt").value = e.amount;
+    $("editModal").classList.remove("hidden");
+  }
+
   // ---- ক্যাশ ইন হ্যান্ডস ----
   const NOTES = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
   const K_NOTES = "ai_cash_notes";
@@ -698,7 +826,7 @@
   try { cih.counts = JSON.parse(localStorage.getItem(K_NOTES) || "{}") || {}; } catch(e){}
   const cihSave = () => { try { localStorage.setItem(K_NOTES, JSON.stringify(cih.counts)); } catch(e){} };
   const cihCount = d => { const n = parseInt(cih.counts[d], 10); return n > 0 ? n : 0; };
-  function cihRemain(){ return Math.round((sumOf(cashList()) - sumOf(expList())) * 100) / 100; }
+  function cihRemain(){ return Math.round((sumOf(cashList()) - sumOf(expList()) - iouOutstanding()) * 100) / 100; }
   function cihUpdate(){
     const rem = cihRemain();
     let tot = 0, any = false;
@@ -716,7 +844,7 @@
     const cin = sumOf(cashList()), exp = sumOf(expList()), rem = cihRemain();
     let h = `<div class="card"><h3 style="margin-top:0">ক্যাশ</h3>` +
       `<div class="cih-big ${rem < 0 ? "neg" : ""}">${taka(rem)}</div><div class="hint">খরচের পর অবশিষ্ট ক্যাশ</div>` +
-      `<div class="row" style="margin-top:10px"><div><div class="hint">মোট ক্যাশ যোগ</div><b>${taka(cin)}</b></div><div><div class="hint">মোট খরচ</div><b>${taka(exp)}</b></div></div></div>` +
+      `<div class="row" style="margin-top:10px"><div><div class="hint">মোট ক্যাশ যোগ</div><b>${taka(cin)}</b></div><div><div class="hint">মোট খরচ</div><b>${taka(exp)}</b></div><div><div class="hint">I.O.U বাকি (বাদ)</div><b>${taka(iouOutstanding())}</b></div></div></div>` +
       `<div class="card"><div class="bar"><h3 style="margin:0">ক্যাশ পার্টিকুলার</h3><button class="edit" id="cihClear" type="button">সব মুছুন</button></div>` +
       `<table><thead><tr><th>নোট</th><th>সংখ্যা</th><th class="amt">টাকা</th></tr></thead><tbody>` +
       NOTES.map(d => `<tr><td><b>${taka(d)}</b></td><td><input id="cihN${d}" class="cih-in" type="number" min="0" step="1" inputmode="numeric" data-d="${d}" value="${cihCount(d) || ""}"></td><td class="amt" id="cihL${d}">—</td></tr>`).join("") +
@@ -1239,6 +1367,17 @@
       }
       closeEdit();
       DBX.many("expenses", list);
+      return;
+    }
+    if (kind === "iou"){
+      const name = $("edName").value.trim(), emp = $("edEmp").value.trim(), post = $("edPost").value.trim(), amt = parseAmt($("edAmt").value), idt = $("edDate").value;
+      if (!idt) return void (m.textContent = "তারিখ দিন।");
+      if (!name) return void (m.textContent = "নাম লিখুন।");
+      if (!emp) return void (m.textContent = "আইডি নং লিখুন।");
+      if (!(amt > 0)) return void (m.textContent = "সঠিক এমাউন্ট দিন।");
+      if (amt < iouRet(e)) return void (m.textContent = "ইতিমধ্যে " + taka(iouRet(e)) + " জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।");
+      const upd = Object.assign({}, e, {name, empId: emp, post, date: idt, amount: amt, editedBy: userEmail()});
+      closeEdit(); DBX.add("iou", upd);
       return;
     }
     const date = $("edDate").value, amt = parseAmt($("edAmt").value);
