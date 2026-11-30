@@ -152,7 +152,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 20 · Online (30-Nov-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 21 · Online (30-Nov-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -174,7 +174,28 @@
       <button class="link" data-back>← মেনুতে ফিরুন</button>
     </div>
     <h2 style="margin:0 0 14px">ক্যাশ ইন হ্যান্ডস</h2>
+    <div class="menu">
+      <button class="tile" id="goCihCash"><b><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>ক্যাশ</b><span>অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার</span></button>
+      <button class="tile" id="goIou"><b><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20z"/><path d="M9 9h6M9 13h4"/></svg>I.O.U</b><span>ধার / বাকির হিসাব</span></button>
+    </div>
+  </section>
+
+  <!-- ক্যাশ ইন হ্যান্ডস › ক্যাশ -->
+  <section class="hidden" id="cihCashView">
+    <div class="bar" style="margin-bottom:14px">
+      <button class="link" data-back="cih">← ক্যাশ ইন হ্যান্ডসে ফিরুন</button>
+    </div>
+    <h2 style="margin:0 0 14px">ক্যাশ</h2>
     <div id="cihBody"></div>
+  </section>
+
+  <!-- ক্যাশ ইন হ্যান্ডস › I.O.U -->
+  <section class="hidden" id="iouView">
+    <div class="bar" style="margin-bottom:14px">
+      <button class="link" data-back="cih">← ক্যাশ ইন হ্যান্ডসে ফিরুন</button>
+    </div>
+    <h2 style="margin:0 0 14px">I.O.U</h2>
+    <div class="card"><p class="hint">এই অংশের কাজ পরে যোগ করা হবে।</p></div>
   </section>
 
   <!-- ক্যাশ যোগ -->
@@ -285,7 +306,7 @@
     [`ক্যাশ যোগ করুন`,`Add Cash`],[`হেড অফিস থেকে আনা ক্যাশ ও মাসভিত্তিক রেকর্ড`,`Cash brought from head office, with month-wise records`],
     [`সাল → মাস → দিন অনুযায়ী খরচের হিসাব ও অবশিষ্ট টাকা`,`Expense records by year → month → day, with remaining balance`],
     [`দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)`,`Daily / monthly / yearly cash & expense statement (Excel, PDF, Print)`],
-    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
+    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
     [`রিপোর্ট`,`Report`],[`ব্যাকআপ`,`Backup`],[`টাকার পরিমাণ (৳)`,`Amount (৳)`],[`নোট / ভাউচার নম্বর (ঐচ্ছিক)`,`Note / voucher no. (optional)`],
     [`মাসভিত্তিক রেকর্ড`,`Month-wise Records`],[`সংরক্ষণ করুন`,`Save`],[`বছর:`,`Year:`],
     [`ডেটা এই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে ফেললে বা অন্য কম্পিউটারে গেলে ডেটা পাওয়া যাবে না, তাই নিয়মিত ব্যাকআপ রাখুন।`,`Data is stored in this browser. If you clear the browser data or use another computer, the data will not be available, so keep regular backups.`],
@@ -372,7 +393,7 @@
     obs.observe(document.body, OBS);
   });
   function rerender(){
-    if (curView === "cihView") renderCih();
+    if (curView === "cihCashView") renderCih();
     else if (curView === "cashView") render();
     else if (curView === "expView") renderExp();
     else if (curView === "repView") renderRep();
@@ -396,7 +417,7 @@
     for (let y = lo; y <= hi; y++) o += `<option value="${y}" ${y === cur ? "selected" : ""}>${y}</option>`;
     return `<div class="card"><h3 style="margin-top:0">সাল বেছে নিন</h3><div class="bar" style="justify-content:flex-start"><select id="${sel}" style="width:170px">${o}</select><button id="${btn}">চালিয়ে যান</button></div></div>`;
   }
-  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cashView","expView","repView","backupView"];
+  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cihCashView","iouView","cashView","expView","repView","backupView"];
 
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
   const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -560,9 +581,11 @@
   };
 
   // ---- নেভিগেশন ----
-  document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : "menuView"));
+  document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : b.dataset.back === "cih" ? "cihView" : "menuView"));
   $("goAcc").onclick = () => show("accView");
-  $("goCih").onclick = () => { renderCih(); show("cihView"); };
+  $("goCih").onclick = () => show("cihView");
+  $("goCihCash").onclick = () => { renderCih(); show("cihCashView"); };
+  $("goIou").onclick = () => show("iouView");
   $("goCash").onclick = () => { openCash(); show("cashView"); };
   $("goExp").onclick = () => { openExp(); show("expView"); };
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
