@@ -87,7 +87,10 @@
   .stmt td,.stmt th{border:1px solid #000;padding:1px 4px;font-size:11px;line-height:1.25;text-align:left;vertical-align:middle;word-wrap:break-word}
   .stmt th{font-weight:700;text-align:center;background:#f2f2f2;color:#000}
   .stmt td.n{text-align:right}
-  .stmt tr.topsum td{border:0;font-size:10px;font-style:italic;color:#444;text-align:right}
+  .stmt tr.topsum td{border:0;font-weight:700;text-align:right}
+  .stmt .sig{display:flex;justify-content:space-between;gap:7%;margin-top:56px;padding:0 1%}
+  .stmt .sig div{flex:1;border-top:1px solid #000;text-align:center;font-weight:700;padding-top:4px}
+  .stmt .sig div.sp{border:0;flex:.25}
   .stmt tr.tot td{font-weight:700;background:#f2f2f2}
   .stmt tr.bal td{border:0;font-weight:700}
   .stmt tr.bal td.r{text-align:right}
@@ -163,7 +166,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 30 · Online (01-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 31 · Online (01-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -367,7 +370,7 @@
     [`Excel তৈরির লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ দেখে পাতা রিফ্রেশ করে আবার চেষ্টা করুন।`,`The Excel library failed to load. Check your internet connection, refresh the page and try again.`],
     [`Excel ফাইল তৈরি করা যায়নি:`,`Could not create the Excel file:`],
     [`বর্তমান ক্যাশ ডেটা মুছে ব্যাকআপের ডেটা বসানো হবে। চালিয়ে যাবেন?`,`The current data will be replaced with the backup data. Continue?`],
-    [`ব্যাকআপ ডেটা আপলোড হয়েছে, ডেটা ফিরে এসেছে।`,`Backup data uploaded; your data is back.`],[`ব্যাকআপ ডেটা আপলোড করুন`,`Upload Backup Data`],[`আগে যে ব্যাকআপ ফাইল ডাউনলোড করেছিলেন সেটা বেছে দিন। ফাইলের সব ডেটা (ক্যাশ, খরচ, I.O.U ও নোটের সংখ্যা) আবার ফিরে আসবে। একই এন্ট্রি আগে থেকে থাকলে ব্যাকআপের তথ্য দিয়ে বদলে যাবে।`,`Choose the backup file you downloaded earlier. All its data (cash, expenses, I.O.U and note counts) will come back. If the same entry already exists it will be replaced by the backup.`],[`ফাইলটি সঠিক ব্যাকআপ ফাইল নয়।`,`This is not a valid backup file.`],
+    [`ব্যাকআপ ডেটা আপলোড হয়েছে, ডেটা ফিরে এসেছে।`,`Backup data uploaded; your data is back.`],[`ব্যাকআপ সেভ হয়েছে।`,`Backup saved.`],[`ব্যাকআপ ডাউনলোড হয়েছে (ব্রাউজারের ডাউনলোড ফোল্ডারে)।`,`Backup downloaded (to the browser's download folder).`],[`ব্যাকআপ ডেটা আপলোড করুন`,`Upload Backup Data`],[`আগে যে ব্যাকআপ ফাইল ডাউনলোড করেছিলেন সেটা বেছে দিন। ফাইলের সব ডেটা (ক্যাশ, খরচ, I.O.U ও নোটের সংখ্যা) আবার ফিরে আসবে। একই এন্ট্রি আগে থেকে থাকলে ব্যাকআপের তথ্য দিয়ে বদলে যাবে।`,`Choose the backup file you downloaded earlier. All its data (cash, expenses, I.O.U and note counts) will come back. If the same entry already exists it will be replaced by the backup.`],[`ফাইলটি সঠিক ব্যাকআপ ফাইল নয়।`,`This is not a valid backup file.`],
     [`ইমেইল ও পাসওয়ার্ড দিন।`,`Enter your email and password.`],[`ইমেইল বা পাসওয়ার্ড ভুল।`,`Wrong email or password.`],[`ইমেইল`,`Email`],
     [`অনেকবার ভুল চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।`,`Too many failed attempts. Please try again later.`],
     [`ইন্টারনেট সংযোগ নেই।`,`No internet connection.`],[`লগইন করা যায়নি।`,`Could not sign in.`],
@@ -1102,11 +1105,12 @@
     return `<div class="stmt" translate="no"><div class="t1">Poly Corr Packaging</div><div class="t2">DAILY CASH &amp; EXPENSES STATEMENT</div>` +
       `<div class="t3">For the month of ${s.monthLabel}</div><div class="dt"><span>Date: ${s.dateLabel || todayLabel()}</span></div>` +
       `<table><colgroup><col style="width:29%"><col style="width:10%"><col style="width:28%"><col style="width:12%"><col style="width:10%"><col style="width:12%"></colgroup>` +
-      `<thead><tr class="topsum"><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>` +
+      `<thead><tr class="topsum"><td>&nbsp;</td><td class="n">${fmt(s.totalIn)}</td><td></td><td class="n">${fmt(s.totPrev)}</td><td></td><td class="n">${fmt(s.totMonth)}</td></tr>` +
       `<tr><th>HEAD OFFICE RECEIVED</th><th>Amount</th><th>HEAD OF EXPENSES</th><th>Previous Monthly Amount</th><th>Amount (Daily)</th><th>Total Amount (Month)</th></tr></thead>` +
       `<tbody>${rows}</tbody>` +
       `<tfoot><tr class="tot"><td>Total</td><td class="n">${fmt(s.totalIn)}</td><td style="text-align:center">TOTAL</td><td class="n">${fmt(s.totPrev)}</td><td class="n">${fmt(s.totDay)}</td><td class="n">${fmt(s.totMonth)}</td></tr>` +
-      `<tr class="bal"><td></td><td></td><td class="r">Balance =</td><td></td><td></td><td class="n">${fmt(s.balance)}</td></tr></tfoot></table></div>`;
+      `<tr class="bal"><td></td><td></td><td class="r">Balance =</td><td></td><td></td><td class="n">${fmt(s.balance)}</td></tr></tfoot></table>` +
+      `<div class="sig"><div>Submited by</div><div class="sp"></div><div>Head of A/C</div><div class="sp"></div><div>Approved By</div></div></div>`;
   }
 
   function printStmts(stmts){ printHtml(stmts.map(stmtHtml).join("")); }
@@ -1179,12 +1183,24 @@
     num("E" + tot, {formula:`SUM(E${first}:E${last})`, result:s.totDay}, s.totDay, bold);
     num("F" + tot, {formula:`SUM(F${first}:F${last})`, result:s.totMonth}, s.totMonth, bold);
 
+    // উপরের যোগফল (কলামের মতোই বোল্ড)
+    const topS = {font:{bold:true}, align:{horizontal:"right"}};
+    put("B5", {formula:`B${tot}`, result:s.totalIn}, Object.assign({nf:nf(s.totalIn)}, topS));
+    put("D5", {formula:`D${tot}`, result:s.totPrev}, Object.assign({nf:nf(s.totPrev)}, topS));
+    put("F5", {formula:`F${tot}`, result:s.totMonth}, Object.assign({nf:nf(s.totMonth)}, topS));
+
     // ব্যালেন্স
     put("C" + bal, "Balance =", {font:{bold:true}, align:{horizontal:"right"}});
     put("F" + bal, {formula:`B${tot}-F${tot}`, result:s.balance}, {font:{bold:true}, align:{horizontal:"right"}, nf:nf(s.balance),
       border:{top:thin, bottom:{style:"double"}}});
 
-    ws.pageSetup.printArea = `A1:F${bal}`;
+    // নিচের সই-এর ঘর
+    const sg = bal + 4, sgs = {font:{bold:true}, border:{top:thin}, align:{horizontal:"center"}};
+    put("A" + sg, "Submited by", sgs);
+    put("C" + sg, "Head of A/C", sgs);
+    ws.mergeCells(`E${sg}:F${sg}`); put("E" + sg, "Approved By", sgs); put("F" + sg, null, {border:{top:thin}});
+
+    ws.pageSetup.printArea = `A1:F${sg}`;
   }
 
   async function exportXlsx(stmts, name){
@@ -1520,12 +1536,23 @@
   };
 
   // ---- ব্যাকআপ ----
-  $("exportBtn").onclick = () => {
+  $("exportBtn").onclick = async () => {
+    const m = $("bMsg"), name = "accounts-intelligence-backup-" + new Date().toISOString().slice(0,10) + ".json";
     const blob = new Blob([JSON.stringify({app:"Accounts Intelligence", exported:new Date().toISOString(), cash:cashList(), expenses:expList(), iou:IOU, iouRet:IOUR, cashNotes:cih.counts}, null, 2)], {type:"application/json"});
+    m.className = "msg"; m.textContent = "";
+    if (window.showSaveFilePicker){   // Chrome / Edge: ফোল্ডার ও নাম বেছে সেভ
+      try {
+        const h = await window.showSaveFilePicker({suggestedName: name, types: [{description: "Backup (JSON)", accept: {"application/json": [".json"]}}]});
+        const w = await h.createWritable(); await w.write(blob); await w.close();
+        m.className = "ok"; m.textContent = "ব্যাকআপ সেভ হয়েছে।"; return;
+      } catch(err){
+        if (err && err.name === "AbortError") return;   // ফোল্ডার বেছে নেওয়া বাতিল
+      }
+    }
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "accounts-intelligence-backup-" + new Date().toISOString().slice(0,10) + ".json";
-    a.click(); URL.revokeObjectURL(a.href);
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    m.className = "ok"; m.textContent = "ব্যাকআপ ডাউনলোড হয়েছে (ব্রাউজারের ডাউনলোড ফোল্ডারে)।";
   };
   $("importFile").onchange = e => {
     const f = e.target.files[0], m = $("bMsg"); if (!f) return;
