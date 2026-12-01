@@ -30,6 +30,10 @@
   button.wide{width:100%;margin-top:18px}
   .cih-big{font-size:2rem;font-weight:700;color:var(--brand)} .cih-big.neg{color:var(--bad)}
   .cih-in{width:110px;padding:8px 10px}
+  body.viewer [data-edit], body.viewer [data-del], body.viewer [data-vedit], body.viewer [data-vdel], body.viewer [data-iedit],
+  body.viewer #expPlus, body.viewer #iouPlus, body.viewer #rSave, body.viewer #goBackup, body.viewer #migCard, body.viewer #cashFormCard,
+  body.viewer [data-act="xlsx"], body.viewer [data-act="print"], body.viewer #vqPrint, body.viewer #cihClear{display:none !important}
+  body.viewer .cih-in{pointer-events:none;background:#f3f4f7}
   .cih-res{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f1f3f8;color:var(--muted);font-weight:600}
   .cih-res.ok{background:#e6f4ec;color:#16613c} .cih-res.bad{background:#fdeaea;color:#c0392b}
   button.ghost2{width:100%;margin-top:10px;background:#fff;color:var(--brand);border:1px solid var(--brand)}
@@ -121,7 +125,7 @@
 <header>
   <h1 id="homeLink" title="মেনুতে যান" style="cursor:pointer">Accounts Intelligence</h1>
   <div class="who hidden" id="who">
-    <span id="whoName"></span>
+    <span id="whoName"></span><span id="roleTag" class="hidden" style="background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-size:.8rem;margin-left:6px">শুধু দেখার অনুমতি</span>
     <button class="ghost" id="logoutBtn">লগআউট</button>
   </div>
 </header>
@@ -152,7 +156,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 24 · Online (30-Nov-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 25 · Online (01-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -223,7 +227,7 @@
       <button class="link" data-back="acc">← একাউন্টসে ফিরুন</button>
     </div>
 
-    <div class="card">
+    <div class="card" id="cashFormCard">
       <h2 style="margin-top:0">ক্যাশ যোগ করুন</h2>
       <div class="row">
         <div><label>তারিখ</label><input type="date" id="cDate"></div>
@@ -325,7 +329,7 @@
     [`ক্যাশ যোগ করুন`,`Add Cash`],[`হেড অফিস থেকে আনা ক্যাশ ও মাসভিত্তিক রেকর্ড`,`Cash brought from head office, with month-wise records`],
     [`সাল → মাস → দিন অনুযায়ী খরচের হিসাব ও অবশিষ্ট টাকা`,`Expense records by year → month → day, with remaining balance`],
     [`দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)`,`Daily / monthly / yearly cash & expense statement (Excel, PDF, Print)`],
-    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`নাম লিখুন।`,`Enter the name.`],[`আইডি নং লিখুন।`,`Enter the ID no.`],[`সঠিক এমাউন্ট দিন।`,`Enter a valid amount.`],[`নাম`,`Name`],[`আইডি নং`,`ID No.`],[`পদবী`,`Designation`],[`এমাউন্ট (৳)`,`Amount (৳)`],[`সেভ করুন`,`Save`],[`কোনো চলমান I.O.U নেই।`,`No running I.O.U.`],[`মোট বাকি I.O.U`,`Total outstanding I.O.U`],[`জমা`,`Returned`],[`বাকি`,`Balance`],[`খুঁজুন`,`Find`],[`এই আইডিতে কোনো I.O.U পাওয়া যায়নি।`,`No I.O.U found for this ID.`],[`পরিশোধিত`,`Paid`],[`মোট বাকি`,`Total balance`],[`রিটার্ন এমাউন্ট (৳)`,`Return amount (৳)`],[`রিটার্ন সেভ করুন`,`Save return`],[`এই আইডির সব I.O.U পরিশোধ হয়েছে।`,`All I.O.U of this ID are paid.`],[`I.O.U এডিট করুন`,`Edit I.O.U`],[`I.O.U বাকি (বাদ)`,`I.O.U balance (deducted)`],[`সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। `,`Full amount returned, I.O.U closed. `],[` ক্যাশে যোগ হয়েছে।`,` added to cash.`],[` জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি `,` returned and added to cash. Balance `],[`বাকি `,`Balance `],[` এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।`,` cannot be exceeded.`],[`ইতিমধ্যে `,`Already `],[` জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।`,` returned; amount cannot be lower.`],[`I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou ও iouRet যোগ করতে হবে।`,`Could not read I.O.U data. Add iou and iouRet to Firebase Rules.`],[`← I.O.U তে ফিরুন`,`← Back to I.O.U`],[`I.O.U দেওয়া ও চলমান তালিকা`,`Give I.O.U and running list`],[`I.O.U এর টাকা ফেরত নেওয়া`,`Take back I.O.U money`],[`নতুন I.O.U`,`New I.O.U`],[`চলমান I.O.U`,`Running I.O.U`],[`আইডি নাম্বার`,`ID Number`],[`I.O.U নেওয়ার তারিখ`,`I.O.U date`],[`I.O.U নেওয়ার তারিখ দিন।`,`Enter the I.O.U date.`],[`তারিখ`,`Date`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
+    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`নাম লিখুন।`,`Enter the name.`],[`আইডি নং লিখুন।`,`Enter the ID no.`],[`সঠিক এমাউন্ট দিন।`,`Enter a valid amount.`],[`নাম`,`Name`],[`আইডি নং`,`ID No.`],[`পদবী`,`Designation`],[`এমাউন্ট (৳)`,`Amount (৳)`],[`সেভ করুন`,`Save`],[`কোনো চলমান I.O.U নেই।`,`No running I.O.U.`],[`মোট বাকি I.O.U`,`Total outstanding I.O.U`],[`জমা`,`Returned`],[`বাকি`,`Balance`],[`খুঁজুন`,`Find`],[`এই আইডিতে কোনো I.O.U পাওয়া যায়নি।`,`No I.O.U found for this ID.`],[`পরিশোধিত`,`Paid`],[`মোট বাকি`,`Total balance`],[`রিটার্ন এমাউন্ট (৳)`,`Return amount (৳)`],[`রিটার্ন সেভ করুন`,`Save return`],[`এই আইডির সব I.O.U পরিশোধ হয়েছে।`,`All I.O.U of this ID are paid.`],[`I.O.U এডিট করুন`,`Edit I.O.U`],[`I.O.U বাকি (বাদ)`,`I.O.U balance (deducted)`],[`সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। `,`Full amount returned, I.O.U closed. `],[` ক্যাশে যোগ হয়েছে।`,` added to cash.`],[` জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি `,` returned and added to cash. Balance `],[`বাকি `,`Balance `],[` এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।`,` cannot be exceeded.`],[`ইতিমধ্যে `,`Already `],[` জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।`,` returned; amount cannot be lower.`],[`I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou ও iouRet যোগ করতে হবে।`,`Could not read I.O.U data. Add iou and iouRet to Firebase Rules.`],[`শুধু দেখার অনুমতি`,`View only`],[`আপনার শুধু দেখার অনুমতি আছে।`,`You have view-only access.`],[`← I.O.U তে ফিরুন`,`← Back to I.O.U`],[`I.O.U দেওয়া ও চলমান তালিকা`,`Give I.O.U and running list`],[`I.O.U এর টাকা ফেরত নেওয়া`,`Take back I.O.U money`],[`নতুন I.O.U`,`New I.O.U`],[`চলমান I.O.U`,`Running I.O.U`],[`আইডি নাম্বার`,`ID Number`],[`I.O.U নেওয়ার তারিখ`,`I.O.U date`],[`I.O.U নেওয়ার তারিখ দিন।`,`Enter the I.O.U date.`],[`তারিখ`,`Date`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
     [`রিপোর্ট`,`Report`],[`ব্যাকআপ`,`Backup`],[`টাকার পরিমাণ (৳)`,`Amount (৳)`],[`নোট / ভাউচার নম্বর (ঐচ্ছিক)`,`Note / voucher no. (optional)`],
     [`মাসভিত্তিক রেকর্ড`,`Month-wise Records`],[`সংরক্ষণ করুন`,`Save`],[`বছর:`,`Year:`],
     [`ডেটা এই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে ফেললে বা অন্য কম্পিউটারে গেলে ডেটা পাওয়া যাবে না, তাই নিয়মিত ব্যাকআপ রাখুন।`,`Data is stored in this browser. If you clear the browser data or use another computer, the data will not be available, so keep regular backups.`],
@@ -492,6 +496,14 @@
   let fb = null, CASH = [], EXP = [], currentUser = null, loaded = {cash:false, exp:false}, unsubs = [];
   let IOU = [], IOUR = [], iouErr = "";
   const userEmail = () => currentUser ? (currentUser.email || "") : "";
+  // শুধু এই দুজনের ফুল এক্সেস; বাকিরা শুধু দেখতে পারবে
+  const ADMINS = ["mdmasudrana@polycorr.com", "ashikhossain@polycorr.com"];
+  const isAdmin = () => ADMINS.indexOf(userEmail().toLowerCase()) >= 0;
+  const viewOnlyMsg = () => { alert("আপনার শুধু দেখার অনুমতি আছে।"); return false; };
+  function applyRole(){
+    document.body.classList.toggle("viewer", !!currentUser && !isAdmin());
+    const t = $("roleTag"); if (t){ t.classList.toggle("hidden", !currentUser || isAdmin()); }
+  }
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
   const sane = list => list.filter(x => x && x.id && x.date && x.amount > 0).map(x => JSON.parse(JSON.stringify(x)));
 
@@ -505,12 +517,15 @@
   const errText = e => (e && (e.code || e.message)) || "";
   const DBX = {
     add(col, entry){
+      if (!isAdmin()) return Promise.resolve(viewOnlyMsg());
       return fb.F.setDoc(fb.F.doc(fb.db, col, entry.id), entry).then(() => true, err => { alert("সংরক্ষণ করা যায়নি: " + errText(err)); return false; });
     },
     del(col, id){
+      if (!isAdmin()) return Promise.resolve(viewOnlyMsg());
       return fb.F.deleteDoc(fb.F.doc(fb.db, col, id)).then(() => true, err => { alert("মুছে ফেলা যায়নি: " + errText(err)); return false; });
     },
     async many(col, list){
+      if (!isAdmin()) return viewOnlyMsg();
       try {
         for (let i = 0; i < list.length; i += 400){
           const b = fb.F.writeBatch(fb.db);
@@ -558,7 +573,7 @@
     currentUser = u;
     unsubs.forEach(f => { try { f(); } catch(e){} });
     unsubs = []; CASH = []; EXP = []; IOU = []; IOUR = []; iouErr = ""; loaded = {cash:false, exp:false};
-    if (!u){ setStatus("ok"); show("loginView"); return; }
+    if (!u){ setStatus("ok"); applyRole(); show("loginView"); return; }
     setStatus("loading");
     const listen = (name, key, set) => unsubs.push(fb.F.onSnapshot(fb.F.collection(fb.db, name),
       snap => { set(snap.docs.map(d => Object.assign({id: d.id}, d.data()))); loaded[key] = true; dataChanged(); },
@@ -570,6 +585,7 @@
       err => { iouErr = errText(err) || "error"; dataChanged(); }));
     listenSoft("iou", v => { IOU = v; });
     listenSoft("iouRet", v => { IOUR = v; });
+    applyRole();
     show("menuView");
   }
 
@@ -1077,6 +1093,7 @@
 
   function printStmts(stmts){ printHtml(stmts.map(stmtHtml).join("")); }
   function printHtml(html){
+    if (!isAdmin()) return void viewOnlyMsg();
     const pa = $("printArea");
     pa.innerHTML = html;
     const done = () => { pa.innerHTML = ""; window.removeEventListener("afterprint", done); };
@@ -1152,6 +1169,7 @@
   }
 
   async function exportXlsx(stmts, name){
+    if (!isAdmin()) return void viewOnlyMsg();
     if (typeof ExcelJS === "undefined"){
       alert("Excel তৈরির লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ দেখে পাতা রিফ্রেশ করে আবার চেষ্টা করুন।");
       return;
