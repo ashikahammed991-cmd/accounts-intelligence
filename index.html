@@ -32,7 +32,7 @@
   .cih-in{width:110px;padding:8px 10px}
   body.viewer [data-edit], body.viewer [data-del], body.viewer [data-vedit], body.viewer [data-vdel], body.viewer [data-iedit],
   body.viewer #expPlus, body.viewer #iouPlus, body.viewer #rSave, body.viewer #goBackup, body.viewer #migCard, body.viewer #cashFormCard,
-  body.viewer [data-act="xlsx"], body.viewer [data-act="print"], body.viewer #vqPrint, body.viewer #cihClear{display:none !important}
+  body.viewer [data-act="xlsx"], body.viewer [data-act="print"], body.viewer #vqPrint, body.viewer #cihClear, body.viewer #cihRX, body.viewer #cihRP{display:none !important}
   body.viewer .cih-in{pointer-events:none;background:#f3f4f7}
   .cih-res{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f1f3f8;color:var(--muted);font-weight:600}
   .cih-res.ok{background:#e6f4ec;color:#16613c} .cih-res.bad{background:#fdeaea;color:#c0392b}
@@ -91,6 +91,13 @@
   .stmt tr.tot td{font-weight:700;background:#f2f2f2}
   .stmt tr.bal td{border:0;font-weight:700}
   .stmt tr.bal td.r{text-align:right}
+  .cihs{padding:6px 2px} .cihs .c1{text-align:center;font-weight:700;font-size:22px} .cihs .c2{text-align:center;font-weight:700;font-size:17px;margin:4px 0}
+  .cihs .c3{text-align:center;font-size:15px;text-decoration:underline;margin:10px 0 14px}
+  .cihs table{min-width:0;table-layout:fixed} .cihs td,.cihs th{font-size:13px;padding:4px 6px}
+  .cihs .c-top td:first-child{width:66%} .cihs td.m{text-align:center} .cihs th{background:#fff;font-size:16px}
+  .cihs .sb td{font-weight:700;font-size:16px} .cihs .sb td:first-child{text-align:center}
+  .cihs .cd{display:inline-block;border:1px solid #000;font-weight:700;font-size:12px;padding:3px 6px;margin:16px 0 4px}
+  .cihs .tt td{font-weight:700;font-size:16px} .cihs .cw{margin-top:12px;font-size:13px}
   .stmt tr.bal td.n{border-top:1px solid #000;border-bottom:3px double #000}
   #printArea{display:none}
   @media print{
@@ -156,7 +163,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 25 · Online (01-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 26 · Online (01-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -180,6 +187,7 @@
     <h2 style="margin:0 0 14px">ক্যাশ ইন হ্যান্ডস</h2>
     <div class="menu">
       <button class="tile" id="goCihCash"><b><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>ক্যাশ</b><span>অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার</span></button>
+      <button class="tile" id="goCihRep"><b><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>রিপোর্ট</b><span>ক্লোজিং ক্যাশ ও I.O.U রিপোর্ট</span></button>
       <button class="tile" id="goIou"><b><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20z"/><path d="M9 9h6M9 13h4"/></svg>I.O.U</b><span>ধার / বাকির হিসাব</span></button>
     </div>
   </section>
@@ -191,6 +199,15 @@
     </div>
     <h2 style="margin:0 0 14px">ক্যাশ</h2>
     <div id="cihBody"></div>
+  </section>
+
+  <!-- ক্যাশ ইন হ্যান্ডস › রিপোর্ট -->
+  <section class="hidden" id="cihRepView">
+    <div class="bar" style="margin-bottom:14px">
+      <button class="link" data-back="cih">← ক্যাশ ইন হ্যান্ডসে ফিরুন</button>
+    </div>
+    <h2 style="margin:0 0 14px">রিপোর্ট</h2>
+    <div id="cihRepBody"></div>
   </section>
 
   <!-- ক্যাশ ইন হ্যান্ডস › I.O.U -->
@@ -329,7 +346,7 @@
     [`ক্যাশ যোগ করুন`,`Add Cash`],[`হেড অফিস থেকে আনা ক্যাশ ও মাসভিত্তিক রেকর্ড`,`Cash brought from head office, with month-wise records`],
     [`সাল → মাস → দিন অনুযায়ী খরচের হিসাব ও অবশিষ্ট টাকা`,`Expense records by year → month → day, with remaining balance`],
     [`দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)`,`Daily / monthly / yearly cash & expense statement (Excel, PDF, Print)`],
-    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`নাম লিখুন।`,`Enter the name.`],[`আইডি নং লিখুন।`,`Enter the ID no.`],[`সঠিক এমাউন্ট দিন।`,`Enter a valid amount.`],[`নাম`,`Name`],[`আইডি নং`,`ID No.`],[`পদবী`,`Designation`],[`এমাউন্ট (৳)`,`Amount (৳)`],[`সেভ করুন`,`Save`],[`কোনো চলমান I.O.U নেই।`,`No running I.O.U.`],[`মোট বাকি I.O.U`,`Total outstanding I.O.U`],[`জমা`,`Returned`],[`বাকি`,`Balance`],[`খুঁজুন`,`Find`],[`এই আইডিতে কোনো I.O.U পাওয়া যায়নি।`,`No I.O.U found for this ID.`],[`পরিশোধিত`,`Paid`],[`মোট বাকি`,`Total balance`],[`রিটার্ন এমাউন্ট (৳)`,`Return amount (৳)`],[`রিটার্ন সেভ করুন`,`Save return`],[`এই আইডির সব I.O.U পরিশোধ হয়েছে।`,`All I.O.U of this ID are paid.`],[`I.O.U এডিট করুন`,`Edit I.O.U`],[`I.O.U বাকি (বাদ)`,`I.O.U balance (deducted)`],[`সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। `,`Full amount returned, I.O.U closed. `],[` ক্যাশে যোগ হয়েছে।`,` added to cash.`],[` জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি `,` returned and added to cash. Balance `],[`বাকি `,`Balance `],[` এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।`,` cannot be exceeded.`],[`ইতিমধ্যে `,`Already `],[` জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।`,` returned; amount cannot be lower.`],[`I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou ও iouRet যোগ করতে হবে।`,`Could not read I.O.U data. Add iou and iouRet to Firebase Rules.`],[`শুধু দেখার অনুমতি`,`View only`],[`আপনার শুধু দেখার অনুমতি আছে।`,`You have view-only access.`],[`← I.O.U তে ফিরুন`,`← Back to I.O.U`],[`I.O.U দেওয়া ও চলমান তালিকা`,`Give I.O.U and running list`],[`I.O.U এর টাকা ফেরত নেওয়া`,`Take back I.O.U money`],[`নতুন I.O.U`,`New I.O.U`],[`চলমান I.O.U`,`Running I.O.U`],[`আইডি নাম্বার`,`ID Number`],[`I.O.U নেওয়ার তারিখ`,`I.O.U date`],[`I.O.U নেওয়ার তারিখ দিন।`,`Enter the I.O.U date.`],[`তারিখ`,`Date`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
+    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`নাম লিখুন।`,`Enter the name.`],[`আইডি নং লিখুন।`,`Enter the ID no.`],[`সঠিক এমাউন্ট দিন।`,`Enter a valid amount.`],[`নাম`,`Name`],[`আইডি নং`,`ID No.`],[`পদবী`,`Designation`],[`এমাউন্ট (৳)`,`Amount (৳)`],[`সেভ করুন`,`Save`],[`কোনো চলমান I.O.U নেই।`,`No running I.O.U.`],[`মোট বাকি I.O.U`,`Total outstanding I.O.U`],[`জমা`,`Returned`],[`বাকি`,`Balance`],[`খুঁজুন`,`Find`],[`এই আইডিতে কোনো I.O.U পাওয়া যায়নি।`,`No I.O.U found for this ID.`],[`পরিশোধিত`,`Paid`],[`মোট বাকি`,`Total balance`],[`রিটার্ন এমাউন্ট (৳)`,`Return amount (৳)`],[`রিটার্ন সেভ করুন`,`Save return`],[`এই আইডির সব I.O.U পরিশোধ হয়েছে।`,`All I.O.U of this ID are paid.`],[`I.O.U এডিট করুন`,`Edit I.O.U`],[`I.O.U বাকি (বাদ)`,`I.O.U balance (deducted)`],[`সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। `,`Full amount returned, I.O.U closed. `],[` ক্যাশে যোগ হয়েছে।`,` added to cash.`],[` জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি `,` returned and added to cash. Balance `],[`বাকি `,`Balance `],[` এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।`,` cannot be exceeded.`],[`ইতিমধ্যে `,`Already `],[` জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।`,` returned; amount cannot be lower.`],[`I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou ও iouRet যোগ করতে হবে।`,`Could not read I.O.U data. Add iou and iouRet to Firebase Rules.`],[`রিপোর্ট`,`Report`],[`ক্লোজিং ক্যাশ ও I.O.U রিপোর্ট`,`Closing cash and I.O.U report`],[`রিপোর্টের তারিখ`,`Report date`],[`নোটের সংখ্যা "ক্যাশ" অপশনের ক্যাশ পার্টিকুলার থেকে আসে। I.O.U বাকি নির্বাচিত তারিখ পর্যন্ত ধরা হয়।`,`Note counts come from the Cash Particulars in "Cash". I.O.U balance is counted up to the selected date.`],[`ক্যাশ পার্টিকুলারে এখনো কোনো নোটের সংখ্যা বসানো হয়নি।`,`No note counts have been entered in Cash Particulars yet.`],[`শুধু দেখার অনুমতি`,`View only`],[`আপনার শুধু দেখার অনুমতি আছে।`,`You have view-only access.`],[`← I.O.U তে ফিরুন`,`← Back to I.O.U`],[`I.O.U দেওয়া ও চলমান তালিকা`,`Give I.O.U and running list`],[`I.O.U এর টাকা ফেরত নেওয়া`,`Take back I.O.U money`],[`নতুন I.O.U`,`New I.O.U`],[`চলমান I.O.U`,`Running I.O.U`],[`আইডি নাম্বার`,`ID Number`],[`I.O.U নেওয়ার তারিখ`,`I.O.U date`],[`I.O.U নেওয়ার তারিখ দিন।`,`Enter the I.O.U date.`],[`তারিখ`,`Date`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
     [`রিপোর্ট`,`Report`],[`ব্যাকআপ`,`Backup`],[`টাকার পরিমাণ (৳)`,`Amount (৳)`],[`নোট / ভাউচার নম্বর (ঐচ্ছিক)`,`Note / voucher no. (optional)`],
     [`মাসভিত্তিক রেকর্ড`,`Month-wise Records`],[`সংরক্ষণ করুন`,`Save`],[`বছর:`,`Year:`],
     [`ডেটা এই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে ফেললে বা অন্য কম্পিউটারে গেলে ডেটা পাওয়া যাবে না, তাই নিয়মিত ব্যাকআপ রাখুন।`,`Data is stored in this browser. If you clear the browser data or use another computer, the data will not be available, so keep regular backups.`],
@@ -417,6 +434,7 @@
   });
   function rerender(){
     if (curView === "cihCashView") renderCih();
+    else if (curView === "cihRepView") renderCihRep();
     else if (curView === "iouGiveView" || curView === "iouRetView") renderIou();
     else if (curView === "cashView") render();
     else if (curView === "expView") renderExp();
@@ -441,7 +459,7 @@
     for (let y = lo; y <= hi; y++) o += `<option value="${y}" ${y === cur ? "selected" : ""}>${y}</option>`;
     return `<div class="card"><h3 style="margin-top:0">সাল বেছে নিন</h3><div class="bar" style="justify-content:flex-start"><select id="${sel}" style="width:170px">${o}</select><button id="${btn}">চালিয়ে যান</button></div></div>`;
   }
-  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cihCashView","iouView","iouGiveView","iouRetView","cashView","expView","repView","backupView"];
+  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cihCashView","cihRepView","iouView","iouGiveView","iouRetView","cashView","expView","repView","backupView"];
 
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
   const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -633,6 +651,7 @@
   $("homeLink").onclick = () => { if (currentUser) show("menuView"); };
   $("goAcc").onclick = () => show("accView");
   $("goCih").onclick = () => show("cihView");
+  $("goCihRep").onclick = () => { renderCihRep(); show("cihRepView"); };
   $("goCihCash").onclick = () => { renderCih(); show("cihCashView"); };
   $("goIou").onclick = () => show("iouView");
   $("goGive").onclick = () => { iou.rmsg = ""; renderIou(); show("iouGiveView"); };
@@ -1074,6 +1093,10 @@
   }
 
   function stmtHtml(s){
+    if (s.cih) return cihStmtHtml(s);
+    return stmtHtml0(s);
+  }
+  function stmtHtml0(s){
     const n = Math.max(s.heads.length, s.left.length, 1);
     let rows = "";
     for (let i = 0; i < n; i++){
@@ -1102,6 +1125,7 @@
   }
 
   function addSheet(wb, s){
+    if (s.cih) return addCihSheet(wb, s);
     const ws = wb.addWorksheet(s.sheet, {pageSetup:{paperSize:9, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:1,
       horizontalCentered:true, margins:{left:0.4, right:0.4, top:0.5, bottom:0.5, header:0.2, footer:0.2}}});
     ws.columns = [{width:38},{width:13},{width:50},{width:18},{width:14},{width:18}];
@@ -1186,6 +1210,87 @@
     } catch(err){
       alert("Excel ফাইল তৈরি করা যায়নি: " + err.message);
     }
+  }
+
+
+  // ---- ক্যাশ ইন হ্যান্ডস › রিপোর্ট (ক্লোজিং ক্যাশ ও I.O.U) ----
+  const cr = {date: null};
+  const MON_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function numWords(n){
+    n = Math.round(n);
+    if (n === 0) return "Zero";
+    const a = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+    const t = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+    const two = x => x < 20 ? a[x] : t[Math.floor(x / 10)] + (x % 10 ? " " + a[x % 10] : "");
+    const three = x => (x >= 100 ? a[Math.floor(x / 100)] + " Hundred" + (x % 100 ? " " : "") : "") + (x % 100 ? two(x % 100) : "");
+    const parts = [], cr_ = Math.floor(n / 10000000); n %= 10000000;
+    const lk = Math.floor(n / 100000); n %= 100000;
+    const th = Math.floor(n / 1000); n %= 1000;
+    if (cr_) parts.push(three(cr_) + " Crore"); if (lk) parts.push(two(lk) + " Lakh"); if (th) parts.push(two(th) + " Thousand"); if (n) parts.push(three(n));
+    return parts.join(" ");
+  }
+  const dateLong = ds => { const [y, m, d] = ds.split("-").map(Number); return `${d} ${MON_FULL[m - 1]} ${y}`; };
+  function cihStmt(){
+    const asOf = cr.date || todayStr();
+    const iouIn = r2(IOU.filter(i => i.date <= asOf).reduce((a, i) => a + i.amount, 0));
+    const iouBack = r2(IOUR.filter(r => r.date <= asOf && IOU.some(i => i.id === r.iouId && i.date <= asOf)).reduce((a, r) => a + r.amount, 0));
+    const iouTot = Math.max(0, r2(iouIn - iouBack));
+    const rows = NOTES.map(d => ({d, q: cihCount(d)}));
+    const cashTot = rows.reduce((a, r) => a + r.d * r.q, 0);
+    return {cih:true, asOf, title: "Closing Cash and I.O.U as " + dateLong(asOf), iouTot, cashTot, rows, sub: r2(iouTot + cashTot), sheet: "Closing Cash"};
+  }
+  function cihStmtHtml(s){
+    const f = n => n === 0 ? "-" : Number(n).toLocaleString("en-US", {maximumFractionDigits:2});
+    return `<div class="stmt cihs" translate="no"><div class="c1">URMI GROUP</div><div class="c2">POLY CORR PACKAGING</div><div class="c3">${s.title}</div>` +
+      `<table class="c-top"><tr><td>Total I.O.U In Hand</td><td class="n">${f(s.iouTot)}</td></tr><tr><td>Total Cash</td><td class="n">${f(s.cashTot)}</td></tr>` +
+      `<tr class="sb"><td>Sub Total-</td><td class="n">${f(s.sub)}</td></tr></table>` +
+      `<div class="cd">Cash Denomination:</div>` +
+      `<table class="c-den"><tr><th>Note</th><th>Quantity</th><th>Amount</th></tr>` +
+      s.rows.map(r => `<tr><td class="m">${r.d}</td><td class="m">${r.q}</td><td class="n">${f(r.d * r.q)}</td></tr>`).join("") +
+      `<tr><td class="m">Others</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr>` +
+      `<tr class="tt"><td colspan="2" class="m">Total</td><td class="n">${f(s.cashTot)}</td></tr></table>` +
+      `<div class="cw"><b>In Ward:</b> ${numWords(s.cashTot)} Taka Only.</div></div>`;
+  }
+  function addCihSheet(wb, s){
+    const ws = wb.addWorksheet(s.sheet, {pageSetup:{paperSize:9, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:1, horizontalCentered:true, margins:{left:0.5, right:0.5, top:0.6, bottom:0.6, header:0.2, footer:0.2}}});
+    ws.columns = [{width:30},{width:26},{width:28}];
+    const thin = {style:"thin"}, box = {top:thin, left:thin, bottom:thin, right:thin};
+    const put = (addr, value, o) => { o = o || {}; const c = ws.getCell(addr); c.value = value; c.font = Object.assign({name:"Arial", size:12}, o.font || {}); if (o.align) c.alignment = o.align; if (o.border) c.border = o.border; if (o.nf) c.numFmt = o.nf; return c; };
+    const nf = '#,##0;-#,##0;"-"', ctr = {horizontal:"center", vertical:"middle"}, rt = {horizontal:"right", vertical:"middle"};
+    ws.mergeCells("A1:C1"); put("A1", "URMI GROUP", {font:{bold:true, size:20}, align:ctr});
+    ws.mergeCells("A2:C2"); put("A2", "POLY CORR PACKAGING", {font:{bold:true, size:16}, align:ctr});
+    ws.mergeCells("A3:C3"); put("A3", s.title, {font:{size:14, underline:true}, align:ctr});
+    const T = 5 + 3 + 3 + 1, first = T + 1, last = first + s.rows.length - 1, oth = last + 1, blank = oth + 1, tot = blank + 1;   // কলাম হেডার সারি = T
+    ws.mergeCells("A5:B5"); put("A5", "Total I.O.U In Hand", {border:box}); put("B5", null, {border:box}); put("C5", s.iouTot, {border:box, align:rt, nf});
+    ws.mergeCells("A6:B6"); put("A6", "Total Cash", {border:box}); put("B6", null, {border:box}); put("C6", {formula:"C" + tot, result:s.cashTot}, {border:box, align:rt, nf});
+    ws.mergeCells("A7:B7"); put("A7", "Sub Total-", {font:{bold:true, size:15}, border:box, align:ctr}); put("B7", null, {border:box}); put("C7", {formula:"SUM(C5:C6)", result:s.sub}, {font:{bold:true, size:15}, border:box, align:rt, nf});
+    put("A" + (T - 1), "Cash Denomination:", {font:{bold:true, size:11}, border:box});
+    ["Note","Quantity","Amount"].forEach((h, k) => put("ABC"[k] + T, h, {font:{bold:true, size:15}, border:box, align:ctr}));
+    s.rows.forEach((r, k) => { const n = first + k;
+      put("A" + n, r.d, {border:box, align:ctr}); put("B" + n, r.q, {border:box, align:ctr});
+      put("C" + n, {formula:`A${n}*B${n}`, result:r.d * r.q}, {border:box, align:rt, nf}); });
+    put("A" + oth, "Others", {border:box, align:ctr}); put("B" + oth, null, {border:box}); put("C" + oth, null, {border:box});
+    ["A","B","C"].forEach(c => put(c + blank, null, {border:box}));
+    ws.mergeCells(`A${tot}:B${tot}`); put("A" + tot, "Total", {font:{bold:true, size:15}, border:box, align:ctr}); put("B" + tot, null, {border:box});
+    put("C" + tot, {formula:`SUM(C${first}:C${blank})`, result:s.cashTot}, {font:{bold:true, size:15}, border:box, align:rt, nf});
+    ws.mergeCells(`A${tot + 2}:C${tot + 2}`);
+    put("A" + (tot + 2), {richText:[{text:"In Ward: ", font:{name:"Arial", size:12, bold:true}}, {text:numWords(s.cashTot) + " Taka Only.", font:{name:"Arial", size:12}}]}, {align:{horizontal:"left"}});
+  }
+  function renderCihRep(){
+    if (!cr.date) cr.date = todayStr();
+    const keep = $("crDate") && $("crDate").value;
+    const s = cihStmt(), rem = cihRemain();
+    let h = `<div class="card"><div class="bar"><div><label>রিপোর্টের তারিখ</label><input type="date" id="crDate" style="width:auto"></div>` +
+      `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><button id="cihRX">Excel ডাউনলোড</button><button id="cihRP">PDF / প্রিন্ট</button></div></div>` +
+      `<p class="hint">নোটের সংখ্যা "ক্যাশ" অপশনের ক্যাশ পার্টিকুলার থেকে আসে। I.O.U বাকি নির্বাচিত তারিখ পর্যন্ত ধরা হয়।</p>`;
+    if (s.rows.every(r => !r.q)) h += `<div class="status">ক্যাশ পার্টিকুলারে এখনো কোনো নোটের সংখ্যা বসানো হয়নি।</div>`;
+    else if (Math.round((s.cashTot - rem) * 100) !== 0 && cr.date === todayStr()) h += `<div class="status bad">নোটের মোট ${taka(s.cashTot)}, কিন্তু অবশিষ্ট ক্যাশ ${taka(rem)} — হিসাব মিলছে না।</div>`;
+    h += `</div><div class="card"><h3 style="margin-top:0">প্রিভিউ</h3><div class="stmt-wrap">${cihStmtHtml(s)}</div></div>`;
+    $("cihRepBody").innerHTML = h;
+    $("crDate").value = keep || cr.date;
+    $("crDate").onchange = () => { cr.date = $("crDate").value || todayStr(); renderCihRep(); };
+    $("cihRX").onclick = () => exportXlsx([cihStmt()], "closing-cash-" + cr.date);
+    $("cihRP").onclick = () => printStmts([cihStmt()]);
   }
 
   const rp = {y:null, m:null, d:null, vq:"", vqDraft:""};
