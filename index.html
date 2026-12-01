@@ -163,7 +163,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 28 · Online (01-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 30 · Online (01-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -187,8 +187,8 @@
     <h2 style="margin:0 0 14px">ক্যাশ ইন হ্যান্ডস</h2>
     <div class="menu">
       <button class="tile" id="goCihCash"><b><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>ক্যাশ</b><span>অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার</span></button>
-      <button class="tile" id="goCihRep"><b><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>রিপোর্ট</b><span>ক্লোজিং ক্যাশ ও I.O.U রিপোর্ট</span></button>
       <button class="tile" id="goIou"><b><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20z"/><path d="M9 9h6M9 13h4"/></svg>I.O.U</b><span>ধার / বাকির হিসাব</span></button>
+      <button class="tile" id="goCihRep"><b><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>রিপোর্ট</b><span>ক্লোজিং ক্যাশ ও I.O.U রিপোর্ট</span></button>
     </div>
   </section>
 
@@ -298,16 +298,11 @@
       <h2 style="margin-top:0">ব্যাকআপ</h2>
       <p>ডেটা অনলাইনে জমা থাকে এবং সবাই একই ডেটা দেখে। তবুও মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রাখুন।</p>
       <button id="exportBtn">ব্যাকআপ ডাউনলোড করুন</button>
-      <label style="margin-top:20px">ব্যাকআপ ফাইল থেকে পুনরুদ্ধার</label>
+      <h3 style="margin:24px 0 6px">ব্যাকআপ ডেটা আপলোড করুন</h3>
+      <p class="hint" style="margin-top:0">আগে যে ব্যাকআপ ফাইল ডাউনলোড করেছিলেন সেটা বেছে দিন। ফাইলের সব ডেটা (ক্যাশ, খরচ, I.O.U ও নোটের সংখ্যা) আবার ফিরে আসবে। একই এন্ট্রি আগে থেকে থাকলে ব্যাকআপের তথ্য দিয়ে বদলে যাবে।</p>
       <input type="file" id="importFile" accept="application/json">
       <div class="msg" id="bMsg"></div>
     </div>
-    <div class="card hidden" id="migCard">
-      <h3 style="margin-top:0">পুরনো ডেটা অনলাইনে তোলা</h3>
-      <p>আগের (অনলাইন ছাড়া) ভার্সনে এই ব্রাউজারে যে ডেটা জমেছিল তা এক ক্লিকে অনলাইনে তুলে নিন। একই বোতাম আবার চাপলেও ডেটা দ্বিগুণ হবে না।</p>
-      <p id="migInfo" class="hint"></p>
-      <button id="migBtn">এই ব্রাউজারের পুরনো ডেটা অনলাইনে তুলুন</button>
-      <div class="msg" id="migMsg"></div>
     </div>
   </section>
 
@@ -372,7 +367,7 @@
     [`Excel তৈরির লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ দেখে পাতা রিফ্রেশ করে আবার চেষ্টা করুন।`,`The Excel library failed to load. Check your internet connection, refresh the page and try again.`],
     [`Excel ফাইল তৈরি করা যায়নি:`,`Could not create the Excel file:`],
     [`বর্তমান ক্যাশ ডেটা মুছে ব্যাকআপের ডেটা বসানো হবে। চালিয়ে যাবেন?`,`The current data will be replaced with the backup data. Continue?`],
-    [`ডেটা পুনরুদ্ধার হয়েছে।`,`Data restored.`],[`ফাইলটি সঠিক ব্যাকআপ ফাইল নয়।`,`This is not a valid backup file.`],
+    [`ব্যাকআপ ডেটা আপলোড হয়েছে, ডেটা ফিরে এসেছে।`,`Backup data uploaded; your data is back.`],[`ব্যাকআপ ডেটা আপলোড করুন`,`Upload Backup Data`],[`আগে যে ব্যাকআপ ফাইল ডাউনলোড করেছিলেন সেটা বেছে দিন। ফাইলের সব ডেটা (ক্যাশ, খরচ, I.O.U ও নোটের সংখ্যা) আবার ফিরে আসবে। একই এন্ট্রি আগে থেকে থাকলে ব্যাকআপের তথ্য দিয়ে বদলে যাবে।`,`Choose the backup file you downloaded earlier. All its data (cash, expenses, I.O.U and note counts) will come back. If the same entry already exists it will be replaced by the backup.`],[`ফাইলটি সঠিক ব্যাকআপ ফাইল নয়।`,`This is not a valid backup file.`],
     [`ইমেইল ও পাসওয়ার্ড দিন।`,`Enter your email and password.`],[`ইমেইল বা পাসওয়ার্ড ভুল।`,`Wrong email or password.`],[`ইমেইল`,`Email`],
     [`অনেকবার ভুল চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।`,`Too many failed attempts. Please try again later.`],
     [`ইন্টারনেট সংযোগ নেই।`,`No internet connection.`],[`লগইন করা যায়নি।`,`Could not sign in.`],
@@ -635,22 +630,6 @@
   ["liUser","liPass"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); }));
   $("logoutBtn").onclick = () => { if (fb) fb.A.signOut(fb.auth); };
 
-  // ---- পুরনো (অনলাইন ছাড়া) ডেটা অনলাইনে তোলা ----
-  function refreshMig(){
-    const c = load(K_CASH, []), x = load(K_EXP, []);
-    $("migCard").classList.toggle("hidden", c.length + x.length === 0);
-    $("migInfo").textContent = `এই ব্রাউজারে ${c.length} টি ক্যাশ ও ${x.length} টি খরচের এন্ট্রি আছে।`;
-    $("migMsg").textContent = "";
-  }
-  $("migBtn").onclick = async () => {
-    const m = $("migMsg");
-    if (!confirm("এই ব্রাউজারের পুরনো ডেটা অনলাইনে তোলা হবে। চালিয়ে যাবেন?")) return;
-    $("migBtn").disabled = true;
-    const ok = (await DBX.many("cash", sane(load(K_CASH, [])))) && (await DBX.many("expenses", sane(load(K_EXP, []))));
-    $("migBtn").disabled = false;
-    if (ok){ m.className = "ok"; m.textContent = "পুরনো ডেটা অনলাইনে তোলা হয়েছে।"; }
-  };
-
   // ---- নেভিগেশন ----
   document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : b.dataset.back === "cih" ? "cihView" : b.dataset.back === "iou" ? "iouView" : "menuView"));
   $("homeLink").onclick = () => { if (currentUser) show("menuView"); };
@@ -665,7 +644,7 @@
   $("goExp").onclick = () => { openExp(); show("expView"); };
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
   $("goRep").onclick = () => { openRep(); show("repView"); };
-  $("goBackup").onclick = () => { $("bMsg").textContent = ""; refreshMig(); show("backupView"); };
+  $("goBackup").onclick = () => { $("bMsg").textContent = ""; show("backupView"); };
 
   // ---- ক্যাশ ----
   let selYear = new Date().getFullYear(), selMonth = new Date().getMonth();
@@ -1542,7 +1521,7 @@
 
   // ---- ব্যাকআপ ----
   $("exportBtn").onclick = () => {
-    const blob = new Blob([JSON.stringify({app:"Accounts Intelligence", exported:new Date().toISOString(), cash:cashList(), expenses:expList()}, null, 2)], {type:"application/json"});
+    const blob = new Blob([JSON.stringify({app:"Accounts Intelligence", exported:new Date().toISOString(), cash:cashList(), expenses:expList(), iou:IOU, iouRet:IOUR, cashNotes:cih.counts}, null, 2)], {type:"application/json"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "accounts-intelligence-backup-" + new Date().toISOString().slice(0,10) + ".json";
@@ -1556,8 +1535,15 @@
         const d = JSON.parse(r.result);
         if (!Array.isArray(d.cash)) throw 0;
         if (!confirm("ব্যাকআপের ডেটা অনলাইন ডেটার সাথে যোগ হবে (একই এন্ট্রি থাকলে বদলে যাবে)। চালিয়ে যাবেন?")) return;
-        const ok = (await DBX.many("cash", sane(d.cash))) && (!Array.isArray(d.expenses) || await DBX.many("expenses", sane(d.expenses)));
-        if (ok){ m.className = "ok"; m.textContent = "ডেটা পুনরুদ্ধার হয়েছে।"; }
+        let ok = (await DBX.many("cash", sane(d.cash))) && (!Array.isArray(d.expenses) || await DBX.many("expenses", sane(d.expenses)));
+        if (ok && Array.isArray(d.iou)) ok = await DBX.many("iou", sane(d.iou));
+        if (ok && Array.isArray(d.iouRet)) ok = await DBX.many("iouRet", sane(d.iouRet));
+        if (ok && d.cashNotes && typeof d.cashNotes === "object" && !Array.isArray(d.cashNotes) && Object.keys(d.cashNotes).length){
+          cih.counts = d.cashNotes; cih.dirty = true;
+          ok = await DBX.add("cashNotes", {id: "main", date: todayStr(), counts: d.cashNotes, total: NOTES.reduce((a, n) => a + n * (parseInt(d.cashNotes[n], 10) || 0), 0), editedBy: userEmail()});
+          cih.dirty = false;
+        }
+        if (ok){ m.className = "ok"; m.textContent = "ব্যাকআপ ডেটা আপলোড হয়েছে, ডেটা ফিরে এসেছে।"; }
       } catch(_){ m.className = "msg"; m.textContent = "ফাইলটি সঠিক ব্যাকআপ ফাইল নয়।"; }
       e.target.value = "";
     };
