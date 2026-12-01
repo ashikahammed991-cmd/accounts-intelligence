@@ -163,7 +163,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 27 · Online (01-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 28 · Online (01-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -606,6 +606,7 @@
     listenSoft("cashNotes", v => {
       const d = v.find(x => x.id === "main");
       if (d && !cih.dirty){ cih.counts = d.counts || {}; try { localStorage.setItem(K_NOTES, JSON.stringify(cih.counts)); } catch(e){} }
+      else if (!d && !cih.dirty && isAdmin() && Object.keys(cih.counts).length) cihSave();   // অনলাইনে এখনো নেই, এই ব্রাউজারে আছে: একবার তুলে দেওয়া
     });
     applyRole();
     show("menuView");
