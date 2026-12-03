@@ -172,7 +172,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 32 · Online (03-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 33 · Online (03-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -1113,7 +1113,20 @@
       else if (e.key === "Enter" && act >= 0){ e.preventDefault(); pick(items[act]); }
       else if (e.key === "Escape") hideMenu();
     });
-    window.addEventListener("scroll", hideMenu, true); window.addEventListener("resize", hideMenu);
+    // পাতা স্ক্রল করলে তালিকা বন্ধ হবে, কিন্তু তালিকার নিজের স্ক্রলে নয়
+    window.addEventListener("scroll", e => { if (!menu.contains(e.target) && !ctx.contains(e.target)) hideMenu(); }, true);
+    window.addEventListener("resize", hideMenu);
+    // মাউস ধরে উপরে-নিচে টেনে তালিকা স্ক্রল
+    let dragY = null, startTop = 0, dragged = false;
+    menu.addEventListener("mousedown", e => { if (e.button !== 0 || e.offsetX > menu.clientWidth) return; dragY = e.clientY; startTop = menu.scrollTop; dragged = false; });
+    document.addEventListener("mousemove", e => {
+      if (dragY === null) return;
+      const dy = e.clientY - dragY;
+      if (Math.abs(dy) > 4) dragged = true;
+      if (dragged){ menu.scrollTop = startTop - dy; menu.style.cursor = "grabbing"; }
+    });
+    document.addEventListener("mouseup", () => { dragY = null; menu.style.cursor = ""; });
+    menu.addEventListener("click", e => { if (dragged){ e.stopImmediatePropagation(); dragged = false; } }, true);
     document.addEventListener("mousedown", e => { if (!ctx.contains(e.target)) hideCtx(); });
   }
   function fillHeads(){
