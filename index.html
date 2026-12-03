@@ -30,6 +30,12 @@
   button.wide{width:100%;margin-top:18px}
   .cih-big{font-size:2rem;font-weight:700;color:var(--brand)} .cih-big.neg{color:var(--bad)}
   .cih-in{width:110px;padding:8px 10px}
+  .hmenu{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:260px;overflow:auto}
+  .hmenu .hi{padding:9px 12px;cursor:pointer;border-bottom:1px solid #f0f1f5} .hmenu .hi:hover,.hmenu .hi.on{background:#e6f4ec}
+  .hmenu .hn{padding:6px 12px;font-size:.75rem;color:var(--muted);background:#fafbfc;position:sticky;bottom:0}
+  .hctx{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px;min-width:130px}
+  .hctx button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;padding:9px 12px;border-radius:7px;font-size:.95rem}
+  .hctx button:hover{background:#eef1f6} .hctx button.dl{color:#c0392b}
   body.viewer [data-edit], body.viewer [data-del], body.viewer [data-vedit], body.viewer [data-vdel], body.viewer [data-iedit],
   body.viewer #expPlus, body.viewer #iouPlus, body.viewer #rSave, body.viewer #goBackup, body.viewer #migCard, body.viewer #cashFormCard,
   body.viewer [data-act="xlsx"], body.viewer [data-act="print"], body.viewer #vqPrint, body.viewer #cihClear, body.viewer #cihRX, body.viewer #cihRP{display:none !important}
@@ -166,7 +172,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 31 · Online (01-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 32 · Online (03-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -396,7 +402,7 @@
     [`ভাউচার টু রিপোর্ট`,`Voucher to Report`],
     [`ভাউচার নম্বর লিখলে ওই ভাউচারে কোন কোন বিল এন্ট্রি করা আছে তা দেখা ও প্রিন্ট করা যাবে।`,`Enter a voucher number to see and print which bills are entered under that voucher.`],
     [`দেখুন`,`View`],[`এই ভাউচার নম্বরে কোনো বিল পাওয়া যায়নি।`,`No bills found for this voucher number.`],[`টি বিল পাওয়া গেছে`,`bills found`],
-    [`এডিট`,`Edit`],[`ক্যাশ এন্ট্রি এডিট করুন`,`Edit Cash Entry`],[`খরচ এডিট করুন`,`Edit Expense`],[`বাতিল`,`Cancel`],[`পরিবর্তন সংরক্ষণ করুন`,`Save Changes`]
+    [`নামে ডান ক্লিক করলে এডিট / ডিলিট`,`Right-click a name to edit / delete`],[`✎ এডিট`,`✎ Edit`],[`🗑 ডিলিট`,`🗑 Delete`],[`এডিট`,`Edit`],[`ক্যাশ এন্ট্রি এডিট করুন`,`Edit Cash Entry`],[`খরচ এডিট করুন`,`Edit Expense`],[`বাতিল`,`Cancel`],[`পরিবর্তন সংরক্ষণ করুন`,`Save Changes`]
   ].sort((a,b) => b[0].length - a[0].length);
   const tx = s => { if (lang !== "en") return s; for (const [b, e] of DICT) if (s.indexOf(b) >= 0) s = s.split(b).join(e); return s; };
   const alert = m => window.alert(tx(m));
@@ -602,6 +608,8 @@
     listenSoft("iou", v => { IOU = v; });
     listenSoft("iouRet", v => { IOUR = v; });
     listenSoft("cashNotes", v => {
+      const hd = v.find(x => x.id === "heads");
+      HIDDEN = hd && Array.isArray(hd.hidden) ? hd.hidden : [];
       const d = v.find(x => x.id === "main");
       if (d && !cih.dirty){ cih.counts = d.counts || {}; try { localStorage.setItem(K_NOTES, JSON.stringify(cih.counts)); } catch(e){} }
       else if (!d && !cih.dirty && isAdmin() && Object.keys(cih.counts).length) cihSave();   // অনলাইনে এখনো নেই, এই ব্রাউজারে আছে: একবার তুলে দেওয়া
@@ -995,6 +1003,7 @@
     box.querySelectorAll("[data-vedit]").forEach(b => b.onclick = () => openVEdit(b.dataset.vedit, date, vGroup(b.dataset.vedit).map(e => e.id)));
     if (ex.form){
       fillHeads();
+      headCombo($("eDesc"));
       $("eVch").value = ex.cur || nextVch();
       $("eDesc").focus();
       // একই ভাউচারের আগের এন্ট্রি থেকে "কাকে পেইড" নিজে বসে যাবে
@@ -1015,6 +1024,7 @@
         if (vch && vNorm(vch) !== vNorm(ex.cur) && vchUsed(vch)) return m.textContent = "এই ভাউচার নম্বর আগেই ব্যবহার হয়েছে (অলরেডি ইউজ)।";
         m.textContent = "";
         if (vch) ex.cur = vch;
+        unhideHead(desc);
         $("eDesc").value = ""; $("eAmt").value = ""; $("eAmt").dispatchEvent(new Event("input", {bubbles:true})); ex.lastAuto = paid; $("eDesc").focus();
         DBX.add("expenses", {id: newId(), date, desc, amount: amt, voucher: vch, paidTo: paid, by: userEmail()});
       };
@@ -1039,10 +1049,72 @@
   const todayLabel = () => { const t = new Date(); return `${pad(t.getDate())}-${MON3[t.getMonth()]}-${String(t.getFullYear()).slice(2)}`; };
   const lastDay = (y, m) => new Date(y, m + 1, 0).getDate();
 
+  let HIDDEN = [];   // তালিকা থেকে বাদ দেওয়া খাত (cashNotes কালেকশনের "heads" ডকুমেন্টে জমা থাকে)
   function allHeads(){
     const seen = new Set(HEADS.map(keyOf)), extra = [];
     expList().forEach(e => { const k = keyOf(e.desc); if (!seen.has(k)){ seen.add(k); extra.push(clean(e.desc)); } });
-    return HEADS.concat(extra.sort());
+    return HEADS.concat(extra.sort()).filter(h => HIDDEN.indexOf(keyOf(h)) < 0);
+  }
+  const saveHidden = () => DBX.add("cashNotes", {id: "heads", date: todayStr(), hidden: HIDDEN.slice(), editedBy: userEmail()});
+  const unhideHead = name => { const k = keyOf(name); if (HIDDEN.indexOf(k) >= 0){ HIDDEN = HIDDEN.filter(x => x !== k); saveHidden(); } };
+  function renameHead(oldName, input){
+    const nn = clean(input || "");
+    if (!nn || nn === oldName) return;
+    const list = expList().filter(e => keyOf(e.desc) === keyOf(oldName));
+    const exists = allHeads().some(h => keyOf(h) === keyOf(nn) && keyOf(nn) !== keyOf(oldName));
+    if (!confirm(`"${oldName}" নামটি বদলে "${nn}" হবে।\n${list.length} টি এন্ট্রির খাতের নাম বদলাবে (রিপোর্টেও নতুন নাম আসবে)।` + (exists ? "\nএই নামে আগে থেকেই খাত আছে, দুটি একসাথে মিশে যাবে।" : "") + "\nচালিয়ে যাবেন?")) return;
+    DBX.many("expenses", list.map(e => Object.assign({}, e, {desc: nn, editedBy: userEmail()}))).then(ok => { if (ok) unhideHead(nn); });
+  }
+  function hideHead(name){
+    if (!confirm(`"${name}" খাতটি তালিকা থেকে বাদ যাবে।\nআগের এন্ট্রি ও রিপোর্ট বদলাবে না। পরে এই নামে নতুন খরচ দিলে নামটি আবার তালিকায় আসবে।\nচালিয়ে যাবেন?`)) return;
+    const k = keyOf(name);
+    if (HIDDEN.indexOf(k) < 0){ HIDDEN.push(k); saveHidden(); }
+  }
+  // খরচের খাতের নিজস্ব তালিকা: নামে ডান ক্লিক (মোবাইলে চেপে ধরা) করলে এডিট / ডিলিট
+  function headCombo(inp){
+    ["headMenu", "headCtx"].forEach(id => { const o = $(id); if (o) o.remove(); });
+    const menu = document.createElement("div"), ctx = document.createElement("div");
+    menu.id = "headMenu"; menu.className = "hmenu hidden"; ctx.id = "headCtx"; ctx.className = "hctx hidden";
+    document.body.appendChild(menu); document.body.appendChild(ctx);
+    inp.removeAttribute("list");
+    let act = -1, items = [];
+    const place = () => { const r = inp.getBoundingClientRect(); menu.style.left = r.left + "px"; menu.style.top = (r.bottom + 2) + "px"; menu.style.width = r.width + "px"; };
+    const hideCtx = () => ctx.classList.add("hidden");
+    const hideMenu = () => { menu.classList.add("hidden"); hideCtx(); act = -1; };
+    const pick = name => { inp.value = name; hideMenu(); if ($("eAmt")) $("eAmt").focus(); };
+    const showCtx = (x, y, name) => {
+      ctx.innerHTML = `<button type="button" data-a="e">✎ এডিট</button><button type="button" data-a="d" class="dl">🗑 ডিলিট</button>`;
+      ctx.style.left = Math.min(x, window.innerWidth - 150) + "px"; ctx.style.top = Math.min(y, window.innerHeight - 90) + "px";
+      ctx.classList.remove("hidden");
+      ctx.querySelector('[data-a="e"]').onclick = () => { hideMenu(); renameHead(name, prompt("খাতের নতুন নাম লিখুন:", name)); };
+      ctx.querySelector('[data-a="d"]').onclick = () => { hideMenu(); hideHead(name); };
+    };
+    const render = () => {
+      const q = inp.value.trim().toLowerCase();
+      items = allHeads().filter(h => !q || h.toLowerCase().indexOf(q) >= 0);
+      if (!items.length){ hideMenu(); return; }
+      menu.innerHTML = items.map((h, i) => `<div class="hi${i === act ? " on" : ""}" data-i="${i}" translate="no">${esc(h)}</div>`).join("") + `<div class="hn">নামে ডান ক্লিক করলে এডিট / ডিলিট</div>`;
+      place(); menu.classList.remove("hidden");
+    };
+    menu.addEventListener("mousedown", e => e.preventDefault());
+    ctx.addEventListener("mousedown", e => e.preventDefault());
+    menu.addEventListener("click", e => { const it = e.target.closest(".hi"); if (it) pick(items[+it.dataset.i]); });
+    menu.addEventListener("contextmenu", e => { const it = e.target.closest(".hi"); e.preventDefault(); if (it) showCtx(e.clientX, e.clientY, items[+it.dataset.i]); });
+    let lp = null;
+    menu.addEventListener("touchstart", e => { const it = e.target.closest(".hi"); if (!it) return; const t = e.touches[0]; lp = setTimeout(() => showCtx(t.clientX, t.clientY, items[+it.dataset.i]), 600); }, {passive:true});
+    ["touchend", "touchmove", "touchcancel"].forEach(ev => menu.addEventListener(ev, () => clearTimeout(lp), {passive:true}));
+    inp.addEventListener("focus", render);
+    inp.addEventListener("input", () => { act = -1; render(); });
+    inp.addEventListener("blur", () => setTimeout(hideMenu, 150));
+    inp.addEventListener("keydown", e => {
+      if (menu.classList.contains("hidden")){ if (e.key === "ArrowDown") render(); return; }
+      if (e.key === "ArrowDown"){ e.preventDefault(); act = Math.min(items.length - 1, act + 1); render(); }
+      else if (e.key === "ArrowUp"){ e.preventDefault(); act = Math.max(0, act - 1); render(); }
+      else if (e.key === "Enter" && act >= 0){ e.preventDefault(); pick(items[act]); }
+      else if (e.key === "Escape") hideMenu();
+    });
+    window.addEventListener("scroll", hideMenu, true); window.addEventListener("resize", hideMenu);
+    document.addEventListener("mousedown", e => { if (!ctx.contains(e.target)) hideCtx(); });
   }
   function fillHeads(){
     $("headList").innerHTML = allHeads().map(h => `<option value="${esc(h)}"></option>`).join("");
