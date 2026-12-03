@@ -30,7 +30,7 @@
   button.wide{width:100%;margin-top:18px}
   .cih-big{font-size:2rem;font-weight:700;color:var(--brand)} .cih-big.neg{color:var(--bad)}
   .cih-in{width:110px;padding:8px 10px}
-  .hmenu{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:260px;overflow:auto}
+  .hmenu{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:260px;overflow:auto;overscroll-behavior:contain}
   .hmenu .hi{padding:9px 12px;cursor:pointer;border-bottom:1px solid #f0f1f5} .hmenu .hi:hover,.hmenu .hi.on{background:#e6f4ec}
   .hmenu .hn{padding:6px 12px;font-size:.75rem;color:var(--muted);background:#fafbfc;position:sticky;bottom:0}
   .hctx{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px;min-width:130px}
@@ -172,7 +172,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 33 · Online (03-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 34 · Online (03-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -1114,8 +1114,15 @@
       else if (e.key === "Escape") hideMenu();
     });
     // পাতা স্ক্রল করলে তালিকা বন্ধ হবে, কিন্তু তালিকার নিজের স্ক্রলে নয়
-    window.addEventListener("scroll", e => { if (!menu.contains(e.target) && !ctx.contains(e.target)) hideMenu(); }, true);
-    window.addEventListener("resize", hideMenu);
+    // পাতা স্ক্রল করলে তালিকা ঘরের সাথে সাথে সরে, বন্ধ হয় না (ঘর পর্দার বাইরে গেলে বন্ধ)
+    const follow = () => {
+      if (menu.classList.contains("hidden")) return;
+      const r = inp.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight){ hideMenu(); return; }
+      place(); hideCtx();
+    };
+    window.addEventListener("scroll", e => { if (!menu.contains(e.target) && !ctx.contains(e.target)) follow(); }, true);
+    window.addEventListener("resize", follow);
     // মাউস ধরে উপরে-নিচে টেনে তালিকা স্ক্রল
     let dragY = null, startTop = 0, dragged = false;
     menu.addEventListener("mousedown", e => { if (e.button !== 0 || e.offsetX > menu.clientWidth) return; dragY = e.clientY; startTop = menu.scrollTop; dragged = false; });
