@@ -30,6 +30,11 @@
   button.wide{width:100%;margin-top:18px}
   .cih-big{font-size:2rem;font-weight:700;color:var(--brand)} .cih-big.neg{color:var(--bad)}
   .cih-in{width:110px;padding:8px 10px}
+  .ntst{font-family:Garamond,"EB Garamond",Georgia,serif} .ntst .a1{text-align:center;font-weight:700;font-size:22px} .ntst .a2{text-align:center;font-weight:700;font-size:15px;margin:2px 0 6px}
+  .ntst .a3{text-align:right;margin-bottom:4px} .ntst table{min-width:0;table-layout:fixed;border-collapse:collapse}
+  .ntst td,.ntst th{border:1px solid #000;padding:3px 5px;font-size:13px} .ntst th{font-weight:700;text-align:center;background:#fff}
+  .ntst .ct{text-align:center} .ntst td.b{font-weight:700} .ntst tr.tp td{font-weight:700}
+  .ntst tr.tt td{font-weight:700;border:0;border-bottom:3px double #000} .ntst tr.cb td{border:0;font-weight:700} .ntst tr.cb td.n{border-top:3px double #000;border-bottom:3px double #000;font-size:15px}
   .hmenu{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:260px;overflow:auto;overscroll-behavior:contain}
   .hmenu .hi{padding:9px 12px;cursor:pointer;border-bottom:1px solid #f0f1f5} .hmenu .hi:hover,.hmenu .hi.on{background:#e6f4ec}
   .hmenu .hn{padding:6px 12px;font-size:.75rem;color:var(--muted);background:#fafbfc;position:sticky;bottom:0}
@@ -38,7 +43,7 @@
   .hctx button:hover{background:#eef1f6} .hctx button.dl{color:#c0392b}
   body.viewer [data-edit], body.viewer [data-del], body.viewer [data-vedit], body.viewer [data-vdel], body.viewer [data-iedit],
   body.viewer #expPlus, body.viewer #iouPlus, body.viewer #rSave, body.viewer #goBackup, body.viewer #migCard, body.viewer #cashFormCard,
-  body.viewer [data-act="xlsx"], body.viewer [data-act="print"], body.viewer #vqPrint, body.viewer #cihClear, body.viewer #cihRX, body.viewer #cihRP{display:none !important}
+  body.viewer [data-act="xlsx"], body.viewer [data-act="print"], body.viewer #vqPrint, body.viewer #cihClear, body.viewer #cihRX, body.viewer #cihRP, body.viewer #ntX, body.viewer #ntP{display:none !important}
   body.viewer .cih-in{pointer-events:none;background:#f3f4f7}
   .cih-res{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f1f3f8;color:var(--muted);font-weight:600}
   .cih-res.ok{background:#e6f4ec;color:#16613c} .cih-res.bad{background:#fdeaea;color:#c0392b}
@@ -172,7 +177,7 @@
       <button class="tile" id="goCih"><b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><path d="M3 8v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>ক্যাশ ইন হ্যান্ডস</b><span>হাতে থাকা ক্যাশের হিসাব</span></button>
       <button class="tile" id="goBackup"><b><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1 0 8.5z"/><path d="M12 11v6M9.5 14.8L12 17.3l2.5-2.5"/></svg>ব্যাকআপ</b><span>ডেটা ডাউনলোড ও পুনরুদ্ধার</span></button>
     </div>
-    <p class="hint" translate="no">Accounts Intelligence · Version 34 · Online (03-Dec-2026)</p>
+    <p class="hint" translate="no">Accounts Intelligence · Version 35 · Online (07-Dec-2026)</p>
   </section>
 
   <!-- একাউন্টস -->
@@ -298,6 +303,15 @@
     <div id="repBody"></div>
   </section>
 
+  <!-- Name To রিপোর্ট -->
+  <section class="hidden" id="ntView">
+    <div class="bar" style="margin-bottom:14px">
+      <button class="link" data-back="rep">← রিপোর্টে ফিরুন</button>
+    </div>
+    <div class="card" style="padding:14px 22px"><div id="ntCrumbs"></div></div>
+    <div id="ntBody"></div>
+  </section>
+
   <!-- ব্যাকআপ -->
   <section class="hidden" id="backupView">
     <div class="bar" style="margin-bottom:14px">
@@ -350,7 +364,7 @@
     [`ক্যাশ যোগ করুন`,`Add Cash`],[`হেড অফিস থেকে আনা ক্যাশ ও মাসভিত্তিক রেকর্ড`,`Cash brought from head office, with month-wise records`],
     [`সাল → মাস → দিন অনুযায়ী খরচের হিসাব ও অবশিষ্ট টাকা`,`Expense records by year → month → day, with remaining balance`],
     [`দৈনিক / মাসিক / বার্ষিক ক্যাশ ও খরচের স্টেটমেন্ট (Excel, PDF, প্রিন্ট)`,`Daily / monthly / yearly cash & expense statement (Excel, PDF, Print)`],
-    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`নাম লিখুন।`,`Enter the name.`],[`আইডি নং লিখুন।`,`Enter the ID no.`],[`সঠিক এমাউন্ট দিন।`,`Enter a valid amount.`],[`নাম`,`Name`],[`আইডি নং`,`ID No.`],[`পদবী`,`Designation`],[`এমাউন্ট (৳)`,`Amount (৳)`],[`সেভ করুন`,`Save`],[`কোনো চলমান I.O.U নেই।`,`No running I.O.U.`],[`মোট বাকি I.O.U`,`Total outstanding I.O.U`],[`জমা`,`Returned`],[`বাকি`,`Balance`],[`খুঁজুন`,`Find`],[`এই আইডিতে কোনো I.O.U পাওয়া যায়নি।`,`No I.O.U found for this ID.`],[`পরিশোধিত`,`Paid`],[`মোট বাকি`,`Total balance`],[`রিটার্ন এমাউন্ট (৳)`,`Return amount (৳)`],[`রিটার্ন সেভ করুন`,`Save return`],[`এই আইডির সব I.O.U পরিশোধ হয়েছে।`,`All I.O.U of this ID are paid.`],[`I.O.U এডিট করুন`,`Edit I.O.U`],[`I.O.U বাকি (বাদ)`,`I.O.U balance (deducted)`],[`সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। `,`Full amount returned, I.O.U closed. `],[` ক্যাশে যোগ হয়েছে।`,` added to cash.`],[` জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি `,` returned and added to cash. Balance `],[`বাকি `,`Balance `],[` এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।`,` cannot be exceeded.`],[`ইতিমধ্যে `,`Already `],[` জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।`,` returned; amount cannot be lower.`],[`I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou, iouRet ও cashNotes যোগ করতে হবে।`,`Could not read I.O.U data. Add iou and iouRet to Firebase Rules.`],[`রিপোর্ট`,`Report`],[`ক্লোজিং ক্যাশ ও I.O.U রিপোর্ট`,`Closing cash and I.O.U report`],[`রিপোর্টের তারিখ`,`Report date`],[`নোটের সংখ্যা "ক্যাশ" অপশনের ক্যাশ পার্টিকুলার থেকে আসে। I.O.U বাকি নির্বাচিত তারিখ পর্যন্ত ধরা হয়।`,`Note counts come from the Cash Particulars in "Cash". I.O.U balance is counted up to the selected date.`],[`ক্যাশ পার্টিকুলারে এখনো কোনো নোটের সংখ্যা বসানো হয়নি।`,`No note counts have been entered in Cash Particulars yet.`],[`শুধু দেখার অনুমতি`,`View only`],[`আপনার শুধু দেখার অনুমতি আছে।`,`You have view-only access.`],[`← I.O.U তে ফিরুন`,`← Back to I.O.U`],[`I.O.U দেওয়া ও চলমান তালিকা`,`Give I.O.U and running list`],[`I.O.U এর টাকা ফেরত নেওয়া`,`Take back I.O.U money`],[`নতুন I.O.U`,`New I.O.U`],[`চলমান I.O.U`,`Running I.O.U`],[`আইডি নাম্বার`,`ID Number`],[`I.O.U নেওয়ার তারিখ`,`I.O.U date`],[`I.O.U নেওয়ার তারিখ দিন।`,`Enter the I.O.U date.`],[`তারিখ`,`Date`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
+    [`ডেটা ডাউনলোড ও পুনরুদ্ধার`,`Download and restore data`],[`ক্যাশ`,`Cash`],[`খরচের পর অবশিষ্ট ক্যাশ`,`Cash remaining after expenses`],[`মোট ক্যাশ যোগ`,`Total cash added`],[`মোট খরচ`,`Total expenses`],[`ক্যাশ পার্টিকুলার`,`Cash Particulars`],[`সব মুছুন`,`Clear all`],[`নোটের মোট`,`Notes total`],[`সংখ্যা`,`Count`],[`নোট`,`Note`],[`নোটের সংখ্যা বসান, অবশিষ্ট টাকার সাথে মিলিয়ে দেখা হবে।`,`Enter the number of notes; it will be matched with the remaining cash.`],[`✓ হিসাব মিলেছে`,`✓ Balanced`],[`✗ হিসাব মিলছে না — `,`✗ Does not match — `],[` কম আছে`,` short`],[` বেশি আছে`,` extra`],[`সব নোটের সংখ্যা মুছে ফেলবেন?`,`Clear all note counts?`],[`নাম লিখুন।`,`Enter the name.`],[`আইডি নং লিখুন।`,`Enter the ID no.`],[`সঠিক এমাউন্ট দিন।`,`Enter a valid amount.`],[`নাম`,`Name`],[`আইডি নং`,`ID No.`],[`পদবী`,`Designation`],[`এমাউন্ট (৳)`,`Amount (৳)`],[`সেভ করুন`,`Save`],[`কোনো চলমান I.O.U নেই।`,`No running I.O.U.`],[`মোট বাকি I.O.U`,`Total outstanding I.O.U`],[`জমা`,`Returned`],[`বাকি`,`Balance`],[`খুঁজুন`,`Find`],[`এই আইডিতে কোনো I.O.U পাওয়া যায়নি।`,`No I.O.U found for this ID.`],[`পরিশোধিত`,`Paid`],[`মোট বাকি`,`Total balance`],[`রিটার্ন এমাউন্ট (৳)`,`Return amount (৳)`],[`রিটার্ন সেভ করুন`,`Save return`],[`এই আইডির সব I.O.U পরিশোধ হয়েছে।`,`All I.O.U of this ID are paid.`],[`I.O.U এডিট করুন`,`Edit I.O.U`],[`I.O.U বাকি (বাদ)`,`I.O.U balance (deducted)`],[`সম্পূর্ণ টাকা জমা হয়েছে, I.O.U বন্ধ হয়েছে। `,`Full amount returned, I.O.U closed. `],[` ক্যাশে যোগ হয়েছে।`,` added to cash.`],[` জমা হয়েছে ও ক্যাশে যোগ হয়েছে। বাকি `,` returned and added to cash. Balance `],[`বাকি `,`Balance `],[` এর চেয়ে বেশি রিটার্ন নেওয়া যাবে না।`,` cannot be exceeded.`],[`ইতিমধ্যে `,`Already `],[` জমা হয়েছে, এমাউন্ট এর চেয়ে কম হতে পারবে না।`,` returned; amount cannot be lower.`],[`I.O.U ডেটা পড়া যায়নি। Firebase Rules-এ iou, iouRet ও cashNotes যোগ করতে হবে।`,`Could not read I.O.U data. Add iou and iouRet to Firebase Rules.`],[`রিপোর্ট`,`Report`],[`ক্লোজিং ক্যাশ ও I.O.U রিপোর্ট`,`Closing cash and I.O.U report`],[`রিপোর্টের তারিখ`,`Report date`],[`নোটের সংখ্যা "ক্যাশ" অপশনের ক্যাশ পার্টিকুলার থেকে আসে। I.O.U বাকি নির্বাচিত তারিখ পর্যন্ত ধরা হয়।`,`Note counts come from the Cash Particulars in "Cash". I.O.U balance is counted up to the selected date.`],[`ক্যাশ পার্টিকুলারে এখনো কোনো নোটের সংখ্যা বসানো হয়নি।`,`No note counts have been entered in Cash Particulars yet.`],[`Name To রিপোর্ট খুলুন`,`Open Name To report`],[`কার নামে মাসে কত টাকা খরচ হয়েছে, Statement Of Cash Book আকারে। সাল ও মাস বেছে রিপোর্ট দেখুন।`,`How much was spent in whose name in a month, as a Statement Of Cash Book. Pick a year and month.`],[`← রিপোর্টে ফিরুন`,`← Back to Reports`],[`শুধু দেখার অনুমতি`,`View only`],[`আপনার শুধু দেখার অনুমতি আছে।`,`You have view-only access.`],[`← I.O.U তে ফিরুন`,`← Back to I.O.U`],[`I.O.U দেওয়া ও চলমান তালিকা`,`Give I.O.U and running list`],[`I.O.U এর টাকা ফেরত নেওয়া`,`Take back I.O.U money`],[`নতুন I.O.U`,`New I.O.U`],[`চলমান I.O.U`,`Running I.O.U`],[`আইডি নাম্বার`,`ID Number`],[`I.O.U নেওয়ার তারিখ`,`I.O.U date`],[`I.O.U নেওয়ার তারিখ দিন।`,`Enter the I.O.U date.`],[`তারিখ`,`Date`],[`← ক্যাশ ইন হ্যান্ডসে ফিরুন`,`← Back to Cash in Hands`],[`অবশিষ্ট ক্যাশ ও ক্যাশ পার্টিকুলার`,`Remaining cash and cash particulars`],[`ধার / বাকির হিসাব`,`Loans / dues record`],[`← একাউন্টসে ফিরুন`,`← Back to Accounts`],[`একাউন্টস`,`Accounts`],[`ক্যাশ ইন হ্যান্ডস`,`Cash in Hands`],[`ক্যাশ যোগ, খরচ ও রিপোর্ট`,`Add cash, expenses and reports`],[`হাতে থাকা ক্যাশের হিসাব`,`Cash in hand records`],[`এই অংশের কাজ পরে যোগ করা হবে।`,`This section will be added later.`],[`← মেনুতে ফিরুন`,`← Back to menu`],
     [`রিপোর্ট`,`Report`],[`ব্যাকআপ`,`Backup`],[`টাকার পরিমাণ (৳)`,`Amount (৳)`],[`নোট / ভাউচার নম্বর (ঐচ্ছিক)`,`Note / voucher no. (optional)`],
     [`মাসভিত্তিক রেকর্ড`,`Month-wise Records`],[`সংরক্ষণ করুন`,`Save`],[`বছর:`,`Year:`],
     [`ডেটা এই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে ফেললে বা অন্য কম্পিউটারে গেলে ডেটা পাওয়া যাবে না, তাই নিয়মিত ব্যাকআপ রাখুন।`,`Data is stored in this browser. If you clear the browser data or use another computer, the data will not be available, so keep regular backups.`],
@@ -437,7 +451,8 @@
     obs.observe(document.body, OBS);
   });
   function rerender(){
-    if (curView === "cihCashView") renderCih();
+    if (curView === "ntView") renderNt();
+    else if (curView === "cihCashView") renderCih();
     else if (curView === "cihRepView") renderCihRep();
     else if (curView === "iouGiveView" || curView === "iouRetView") renderIou();
     else if (curView === "cashView") render();
@@ -463,7 +478,7 @@
     for (let y = lo; y <= hi; y++) o += `<option value="${y}" ${y === cur ? "selected" : ""}>${y}</option>`;
     return `<div class="card"><h3 style="margin-top:0">সাল বেছে নিন</h3><div class="bar" style="justify-content:flex-start"><select id="${sel}" style="width:170px">${o}</select><button id="${btn}">চালিয়ে যান</button></div></div>`;
   }
-  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cihCashView","cihRepView","iouView","iouGiveView","iouRetView","cashView","expView","repView","backupView"];
+  const VIEWS = ["bootView","loginView","menuView","accView","cihView","cihCashView","cihRepView","ntView","iouView","iouGiveView","iouRetView","cashView","expView","repView","backupView"];
 
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
   const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -642,7 +657,7 @@
   $("logoutBtn").onclick = () => { if (fb) fb.A.signOut(fb.auth); };
 
   // ---- নেভিগেশন ----
-  document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : b.dataset.back === "cih" ? "cihView" : b.dataset.back === "iou" ? "iouView" : "menuView"));
+  document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back === "acc" ? "accView" : b.dataset.back === "cih" ? "cihView" : b.dataset.back === "iou" ? "iouView" : b.dataset.back === "rep" ? "repView" : "menuView"));
   $("homeLink").onclick = () => { if (currentUser) show("menuView"); };
   $("goAcc").onclick = () => show("accView");
   $("goCih").onclick = () => show("cihView");
@@ -1184,6 +1199,7 @@
 
   function stmtHtml(s){
     if (s.cih) return cihStmtHtml(s);
+    if (s.nt) return ntStmtHtml(s);
     return stmtHtml0(s);
   }
   function stmtHtml0(s){
@@ -1217,6 +1233,7 @@
 
   function addSheet(wb, s){
     if (s.cih) return addCihSheet(wb, s);
+    if (s.nt) return addNtSheet(wb, s);
     const ws = wb.addWorksheet(s.sheet, {pageSetup:{paperSize:9, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:1,
       horizontalCentered:true, margins:{left:0.4, right:0.4, top:0.5, bottom:0.5, header:0.2, footer:0.2}}});
     ws.columns = [{width:38},{width:13},{width:50},{width:18},{width:14},{width:18}];
@@ -1466,6 +1483,121 @@
     if (!stmts.length) return alert("এই বছরে কোনো ক্যাশ বা খরচের এন্ট্রি নেই।");
     if (act === "xlsx") exportXlsx(stmts, fileBase(k)); else printStmts(stmts);
   }
+
+  // ---- Name To রিপোর্ট (কার নামে কত খরচ — Statement Of Cash Book) ----
+  const nt = {y:null, m:null};
+  const NT_NF = '_(* #,##0_);_(* \\(#,##0\\);_(* "-"??_);_(@_)';
+  const ntDate = ds => { const [y, m, d] = ds.split("-").map(Number); return `${d}-${MON3[m - 1]}-${String(y).slice(2)}`; };
+  function buildNt(y, m){
+    const pre = `${y}-${pad(m + 1)}`, st = monthStats(y, m), yy = String(y).slice(2);
+    const cash = cashList().filter(c => c.date.startsWith(pre) && !isOpen(c)).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.id < b.id ? -1 : 1));
+    const left = (r2(st.open) !== 0 ? [{date: pre + "-01", part: "Opening Balance", amt: r2(st.open), open: true}] : []).concat(cash.map(c => {
+      const src = /^(হেড অফিস|ho|head office)$/i.test(clean(c.source || "")) ? "HO" : clean(c.source || "HO");
+      return {date: c.date, part: "Cash Received From " + src, amt: c.amount};
+    }));
+    const exps = expList().filter(e => e.date.startsWith(pre)).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.id < b.id ? -1 : 1));
+    const map = new Map(), order = [];
+    exps.forEach(e => {
+      const nm = clean(e.paidTo || ""), k = nm ? keyOf(nm) : "";
+      let r = map.get(k);
+      if (!r){ r = {name: nm || "Not Mentioned", bills: []}; map.set(k, r); order.push(k); }
+      r.bills.push(e.amount);
+    });
+    const none = order.indexOf(""); if (none >= 0){ order.splice(none, 1); order.push(""); }
+    const people = order.map(k => { const r = map.get(k); r.tot = r2(r.bills.reduce((a, x) => a + x, 0)); return r; });
+    const totDr = r2(left.reduce((a, x) => a + x.amt, 0)), totCr = r2(people.reduce((a, x) => a + x.tot, 0));
+    return {nt: true, y, m, left, people, totDr, totCr, closing: r2(totDr - totCr),
+      dateLabel: `${lastDay(y, m)}-${MON3[m]}-${yy}`, dateObj: new Date(Date.UTC(y, m, lastDay(y, m))),
+      file: `cashbook-${MON3[m]}-${yy}`, sheet: `Cashbook ${MON_EN[m]}-${yy}`};
+  }
+  function ntStmtHtml(s){
+    const f = n => n === 0 ? "-" : Number(n).toLocaleString("en-US", {maximumFractionDigits:2});
+    const n = Math.max(s.left.length, s.people.length, 1);
+    let rows = "";
+    for (let i = 0; i < n; i++){
+      const l = s.left[i], p = s.people[i];
+      rows += `<tr><td class="ct">${l ? ntDate(l.date) : ""}</td><td${l && l.open ? ' class="b"' : ""}>${l ? esc(l.part) : ""}</td><td class="n">${l ? f(l.amt) : ""}</td>` +
+        `<td class="ct">${p ? i + 1 : ""}</td><td>${p ? esc(p.name) : ""}</td><td class="n">${p ? f(p.tot) : ""}</td></tr>`;
+    }
+    return `<div class="stmt ntst" translate="no"><div class="a1">Poly Corr Packaging</div><div class="a2">Statement Of Cash Book</div>` +
+      `<div class="a3"><b>Date:</b> <b class="dv">${s.dateLabel}</b></div>` +
+      `<table><colgroup><col style="width:13%"><col style="width:27%"><col style="width:15%"><col style="width:8%"><col style="width:22%"><col style="width:15%"></colgroup>` +
+      `<thead><tr class="tp"><td></td><td></td><td class="n">${f(s.totDr)}</td><td></td><td></td><td class="n">${f(s.totCr)}</td></tr>` +
+      `<tr><th>Date</th><th>Particulars</th><th>Amount (Dr.)</th><th>SL</th><th>Paid to</th><th>Amount (Cr.)</th></tr></thead><tbody>${rows}</tbody>` +
+      `<tfoot><tr class="tt"><td></td><td class="ct">Total =</td><td class="n">${f(s.totDr)}</td><td></td><td></td><td class="n">${f(s.totCr)}</td></tr>` +
+      `<tr class="cb"><td colspan="4"></td><td><b>Closing Balance</b></td><td class="n">${f(s.closing)}</td></tr></tfoot></table></div>`;
+  }
+  function addNtSheet(wb, s){
+    const ws = wb.addWorksheet(s.sheet, {pageSetup:{paperSize:9, orientation:"portrait", fitToPage:true, fitToWidth:1, fitToHeight:0, horizontalCentered:true, margins:{left:0.5, right:0.5, top:0.6, bottom:0.6, header:0.3, footer:0.3}}, views:[{state:"frozen", ySplit:5}]});
+    ws.columns = [{width:11.9},{width:24.6},{width:13.3},{width:7.1},{width:27.1},{width:15.4}];
+    const thin = {style:"thin"}, box = {top:thin, left:thin, bottom:thin, right:thin};
+    const dbl = {style:"double"};
+    const put = (addr, value, o) => { o = o || {}; const c = ws.getCell(addr); c.value = value; c.font = Object.assign({name:"Garamond", size:11}, o.font || {}); c.alignment = Object.assign({vertical:"middle"}, o.align || {}); if (o.border) c.border = o.border; if (o.nf) c.numFmt = o.nf; return c; };
+    const ctr = {horizontal:"center", vertical:"middle"};
+    ws.getRow(1).height = 25.8; ws.getRow(2).height = 18; ws.getRow(3).height = 17.25; ws.getRow(4).height = 17.25; ws.getRow(5).height = 27;
+    ws.mergeCells("A1:F1"); put("A1", "Poly Corr Packaging", {font:{bold:true, size:20}, align:ctr});
+    ws.mergeCells("A2:F2"); put("A2", "Statement Of Cash Book", {font:{bold:true, size:14}, align:ctr});
+    put("E3", "Date:", {font:{bold:true, size:12}, align:{horizontal:"right"}});
+    put("F3", s.dateObj, {font:{bold:true, size:12}, align:ctr, nf:"[$-409]d\\-mmm\\-yy;@"});
+    const n = Math.max(s.left.length, s.people.length, 1), first = 6, last = first + n - 1, tot = last + 1, cb = tot + 1;
+    ["A","B","C","D","E","F"].forEach(c => put(c + "4", null, {border:box, font:{bold:true, size:12}}));
+    put("C4", {formula:`SUM(C${first}:C${last})`, result:s.totDr}, {border:box, font:{bold:true, size:12}, nf:NT_NF});
+    put("F4", {formula:`SUM(F${first}:F${last})`, result:s.totCr}, {border:box, font:{bold:true, size:12}, nf:NT_NF});
+    [["A","Date",10],["B","Particulars",11],["C","Amount (Dr.)",11],["D","SL",11],["E","Paid to",11],["F","Amount (Cr.)",11]].forEach(h =>
+      put(h[0] + "5", h[1], {font:{bold:true, size:h[2]}, align:{horizontal:"center", vertical:"center", wrapText:true}, border:box}));
+    for (let i = 0; i < n; i++){
+      const r = first + i, l = s.left[i], p = s.people[i];
+      ws.getRow(r).height = 21.75;
+      const tnr = sz => ({name:"Times New Roman", size:sz});
+      put("A" + r, l ? new Date(Date.UTC(+l.date.slice(0, 4), +l.date.slice(5, 7) - 1, +l.date.slice(8, 10))) : null, {font:tnr(10), border:box, nf:"[$-409]d\\-mmm\\-yy;@", align:{horizontal:"center"}});
+      put("B" + r, l ? l.part : null, {font:Object.assign(tnr(l && l.open ? 11 : 10), {bold:!!(l && l.open)}), border:box});
+      put("C" + r, l ? l.amt : null, {font:tnr(11), border:box, nf:NT_NF});
+      put("D" + r, p ? i + 1 : null, {border:box, align:{horizontal:"center"}});
+      put("E" + r, p ? p.name : null, {border:box});
+      put("F" + r, p ? (p.bills.length > 1 ? {formula:p.bills.join("+"), result:p.tot} : p.tot) : null, {border:box, nf:NT_NF});
+    }
+    ws.getRow(tot).height = 22.5;
+    ["A","B","C","D","E","F"].forEach(c => put(c + tot, null, {border:{bottom:dbl}}));
+    put("B" + tot, "Total =", {font:{bold:true}, align:{horizontal:"center"}, border:{bottom:dbl}});
+    put("C" + tot, {formula:`SUM(C${first}:C${last})`, result:s.totDr}, {font:{bold:true}, nf:NT_NF, border:{bottom:dbl}});
+    put("F" + tot, {formula:`SUM(F${first}:F${last})`, result:s.totCr}, {font:{bold:true, size:12}, nf:NT_NF, border:{bottom:dbl}});
+    ws.getRow(cb).height = 24.75;
+    put("E" + cb, "Closing Balance", {font:{bold:true}});
+    put("F" + cb, {formula:`C${tot}-F${tot}`, result:s.closing}, {font:{bold:true, size:14}, nf:NT_NF, border:{top:dbl, bottom:dbl}});
+    ws.pageSetup.printArea = `A1:F${cb}`;
+  }
+  function ntCard(){
+    return `<div class="card"><h3 style="margin-top:0">Name To রিপোর্ট</h3>` +
+      `<p class="hint" style="margin-top:0">কার নামে মাসে কত টাকা খরচ হয়েছে, Statement Of Cash Book আকারে। সাল ও মাস বেছে রিপোর্ট দেখুন।</p>` +
+      `<button id="goNt">Name To রিপোর্ট খুলুন</button></div>`;
+  }
+  function renderNt(){
+    const box = $("ntBody"), cr = $("ntCrumbs");
+    let c = `<button class="link" data-go="year">Name To</button>`;
+    if (nt.y !== null) c += ` › <button class="link" data-go="month">${nt.y}</button>`;
+    if (nt.m !== null) c += ` › <b>${MONTHS[nt.m]}</b>`;
+    cr.innerHTML = c;
+    cr.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { if (b.dataset.go === "year") nt.y = nt.m = null; else nt.m = null; renderNt(); });
+    if (nt.y === null){
+      box.innerHTML = yearPicker("ntY", "ntYGo");
+      $("ntYGo").onclick = () => { nt.y = +$("ntY").value; renderNt(); };
+      return;
+    }
+    if (nt.m === null){
+      box.innerHTML = `<div class="card"><h3 style="margin-top:0">${nt.y} — মাস বেছে নিন</h3><div class="months">` +
+        MONTHS.map((n, i) => `<button class="m ${monthHasData(nt.y, i) ? "sel" : ""}" data-m="${i}"><strong>${n}</strong></button>`).join("") + `</div></div>`;
+      box.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { nt.m = +b.dataset.m; renderNt(); });
+      return;
+    }
+    const s = buildNt(nt.y, nt.m);
+    box.innerHTML = `<div class="card"><div class="bar"><h3 style="margin:0">${MONTHS[nt.m]} ${nt.y} — Name To রিপোর্ট</h3><div style="display:flex;gap:8px;flex-wrap:wrap">` +
+      `<button id="ntX">Excel ডাউনলোড</button><button id="ntP">PDF / প্রিন্ট</button></div></div>` +
+      `<p class="hint">PDF পেতে "PDF / প্রিন্ট" চেপে প্রিন্টার হিসেবে "Save as PDF" বেছে নিন।</p></div>` +
+      `<div class="card"><h3 style="margin-top:0">প্রিভিউ</h3><div class="stmt-wrap">${ntStmtHtml(s)}</div></div>`;
+    $("ntX").onclick = () => exportXlsx([s], s.file);
+    $("ntP").onclick = () => printStmts([s]);
+  }
+
   function actionCard(title, k){
     return `<div class="card"><div class="bar"><h3 style="margin:0">${title}</h3><div style="display:flex;gap:8px;flex-wrap:wrap">` +
       `<button data-act="xlsx" data-k="${k}">Excel ডাউনলোড</button><button data-act="print" data-k="${k}">PDF / প্রিন্ট</button></div></div>` +
@@ -1491,7 +1623,8 @@
     });
 
     if (rp.y === null){
-      box.innerHTML = yearPicker("rpY", "rpYGo") + vchCard();
+      box.innerHTML = yearPicker("rpY", "rpYGo") + vchCard() + ntCard();
+      $("goNt").onclick = () => { nt.y = nt.m = null; renderNt(); show("ntView"); };
       $("rpYGo").onclick = () => { rp.y = +$("rpY").value; renderRep(); };
       bindVch();
       return;
